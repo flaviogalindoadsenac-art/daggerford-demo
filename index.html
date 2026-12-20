@@ -135,10 +135,9 @@ const hero=document.querySelector('#hero'),toast=document.querySelector('#toast'
 const points={estalagem:{x:560,y:450,label:'Estalagem',text:'A Estalagem recebe viajantes e guarda histórias de toda a região.'},peixaria:{x:925,y:405,label:'Peixaria',text:'O aroma de peixe defumado se mistura à névoa fria da praça.'},praca:{x:270,y:492,label:'Praça do Pé de Jambo',text:'O velho pé de jambo domina a praça. Pegadas recentes cruzam as pedras.'}};
 const seen=new Set();let toastTimer;
 function notify(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2600)}
-let moveFrame=0;
+let moveFrame=0,heroPosition={x:520,y:525};
 function moveTo(x,y){
- const match=hero.getAttribute('transform').match(/translate\\(([-.\\d]+)\\s+([-.\\d]+)\\)/);
- const sx=match?Number(match[1]):520,sy=match?Number(match[2]):525;
+ const sx=heroPosition.x,sy=heroPosition.y;
  const dx=x-sx,dy=y-sy,dist=Math.hypot(dx,dy);
  if(moveFrame)cancelAnimationFrame(moveFrame);
  const duration=Math.max(260,Math.min(1050,dist*2.0));
@@ -149,7 +148,10 @@ function moveTo(x,y){
   const px=sx+dx*eased,py=sy+dy*eased;
   const bob=t<1?Math.sin(t*Math.PI*8)*Math.min(2.2,dist/45):0;
   hero.setAttribute('transform',`translate(${px.toFixed(1)} ${(py+bob).toFixed(1)})`);
-  if(t<1)moveFrame=requestAnimationFrame(step);else{moveFrame=0;hero.setAttribute('transform',`translate(${x} ${y})`)}
+  if(t<1)moveFrame=requestAnimationFrame(step);else{
+   moveFrame=0;heroPosition={x,y};
+   hero.setAttribute('transform',`translate(${x} ${y})`);
+  }
  }
  moveFrame=requestAnimationFrame(step);
 }
