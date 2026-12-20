@@ -28,7 +28,7 @@ p{margin:0;color:#c1bdb4}.muted{color:#888b8d;font-size:12px}.stat{display:flex;
 .panel{width:min(620px,100%);max-height:min(92vh,850px);overflow:auto;background:linear-gradient(145deg,#202629,#101416 72%);border:1px solid #8c744d;border-radius:12px;padding:clamp(18px,4vw,30px);box-shadow:0 24px 90px #000e}
 .panel h2{font-size:12px;margin:0 0 8px;letter-spacing:.2em;color:#d4b77f}.panel h3{font-size:25px;font-weight:normal;color:#ead6b0;margin:0 0 10px}.panel p{line-height:1.65;margin:8px 0 14px}
 .field{display:grid;gap:6px;margin:13px 0}.field label{color:#cbbd9e;font-size:13px}.field input{width:100%;background:#0d1113;border:1px solid #5a5142;border-radius:6px;padding:12px;color:#f1e6d1;font:inherit}
-.choice-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.choice{border:1px solid #5c5344;background:#1a2022;color:#d9d0bf;padding:12px 8px;border-radius:7px;cursor:pointer;text-align:center;font:inherit}.choice[aria-pressed=true]{border-color:#d2ad6c;background:#3a3021;color:#fff0d1;box-shadow:inset 0 0 0 1px #d2ad6c}
+.choice-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.class-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.class-choice{background:#171d1e;border:1px solid #514b40;color:#e4d7bd;border-radius:6px;padding:9px 7px;text-align:left;cursor:pointer;font:inherit}.class-choice strong,.class-choice small{display:block}.class-choice small{font:11px Arial,sans-serif;color:#9c9a91;margin-top:3px}.class-choice[aria-pressed=true]{border-color:#d2ad6c;background:#352d21;box-shadow:inset 0 0 0 1px #d2ad6c}.class-detail{margin-top:10px;padding:12px;background:#0d1213;border:1px solid #454238;border-radius:6px}.class-detail>strong{color:#e5c78d}.class-detail p{font-size:13px;margin:5px 0 10px}.class-facts{display:grid;grid-template-columns:1fr 1fr;gap:7px;font-size:12px;color:#c8c0b1}.class-facts span{padding:6px;background:#171d1e;border-radius:4px}.class-facts b{display:block;color:#b99a67;font-size:10px;text-transform:uppercase;letter-spacing:.06em}.skill-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.skill-choice{display:flex;align-items:center;gap:7px;padding:7px;background:#151b1c;border:1px solid #383b37;border-radius:5px;color:#d5cbb8;font-size:12px}.skill-choice input{accent-color:#c6a46a}.primary:disabled{opacity:.4;cursor:not-allowed}.choice{border:1px solid #5c5344;background:#1a2022;color:#d9d0bf;padding:12px 8px;border-radius:7px;cursor:pointer;text-align:center;font:inherit}.choice[aria-pressed=true]{border-color:#d2ad6c;background:#3a3021;color:#fff0d1;box-shadow:inset 0 0 0 1px #d2ad6c}
 .primary{background:#80623b;border:1px solid #d1b078;color:#fff1d4;padding:12px 16px;border-radius:6px;font:inherit;cursor:pointer;width:100%;margin-top:12px}.secondary{background:#20272a;border:1px solid #5d5548;color:#e7d9bd;padding:10px 14px;border-radius:6px;font:inherit;cursor:pointer}
 .battle-top{display:flex;justify-content:space-between;gap:14px;align-items:center}.battle-art{height:130px;display:grid;place-items:center;margin:12px 0;background:radial-gradient(ellipse,#6d4930 0%,#252322 48%,#101416 75%);border:1px solid #514535;border-radius:8px}.enemy-mark{font-size:70px;filter:drop-shadow(0 8px 8px #000);line-height:1}
 .healthline{display:flex;justify-content:space-between;font-size:13px;color:#d7cbb5;margin:9px 0 4px}.healthbar{height:9px;background:#34393a;border-radius:8px;overflow:hidden}.healthbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#8d3435,#c16a4b);transition:width .25s}.healthbar.player i{background:linear-gradient(90deg,#557b55,#9cba73)}
@@ -36,7 +36,7 @@ p{margin:0;color:#c1bdb4}.muted{color:#888b8d;font-size:12px}.stat{display:flex;
 .battle-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.battle-actions button{min-height:48px;text-align:center}
 .dialogue-speaker{color:#d8b77b;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}.dialogue-text{font-size:17px;color:#eee2ca;min-height:100px}.dialogue-options{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
  .city-state{padding:9px 10px;border-left:2px solid #9c794b;background:#111719;color:#bcb6a8;font-size:12px}\n#hero[data-look=leather]{filter:sepia(.32) saturate(.9) drop-shadow(0 6px 5px #000b)}\n#hero[data-look=steel]{filter:grayscale(.48) brightness(1.18) drop-shadow(0 6px 5px #000b)}
-@media(max-width:480px){.choice-row{grid-template-columns:1fr}.battle-actions{grid-template-columns:1fr}.panel{padding:17px}.overlay{padding:9px}}
+@media(max-width:480px){.choice-row{grid-template-columns:1fr}.class-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.class-facts{grid-template-columns:1fr}.skill-grid{grid-template-columns:1fr}.battle-actions{grid-template-columns:1fr}.panel{padding:17px}.overlay{padding:9px}}
 
 </style>
 </head>
@@ -137,7 +137,7 @@ p{margin:0;color:#c1bdb4}.muted{color:#888b8d;font-size:12px}.stat{display:flex;
 </svg><div id="toast" role="status"></div></section>
 <aside class="hud">
 <div class="intro"><h1>Praça do Pé de Jambo</h1><p class="muted">Daggerford • início da tarde • céu encoberto</p></div>
-<div><h2>Personagem</h2><p id="characterSummary">Personagem ainda não criado</p><div class="stat"><span>Vitalidade</span><span>82 / 100</span></div><div class="bar"><i></i></div><p class="muted" id="characterStyle" style="margin-top:7px">Nível 1 · Treinamento não escolhido</p></div>
+<div><h2>Personagem</h2><p id="characterSummary">Personagem ainda não criado</p><div class="stat"><span>Vitalidade</span><span id="hudHp">— / — PV</span></div><div class="bar"><i id="hudHpBar" style="width:100%"></i></div><p class="muted" id="characterStyle" style="margin-top:7px">Nível 1 · Classe ainda não escolhida</p></div>
 <div><h2>Objetivo atual</h2><p id="objective">Crie seu personagem e inicie o tutorial de combate.</p><div class="city-state" id="cityStatus">A praça desperta sob a névoa. Os moradores seguem seus afazeres.</div></div>
 <div><h2>Interações</h2><div class="actions"><button class="action" data-action="estalagem">Investigar a Estalagem</button><button class="action" data-action="peixaria">Visitar a Peixaria</button><button class="action" data-action="praca">Explorar a Praça</button><button class="action" id="startTutorial">Iniciar tutorial de combate</button><button class="action" id="talkToIlyria">Conversar com Ilyria</button></div></div>
 <div><h2>Controles</h2><p class="muted">Toque ou clique no chão para caminhar com transição suave. Selecione os pontos de interesse para interagir. No celular, use também os botões acima.</p></div>
@@ -150,25 +150,26 @@ p{margin:0;color:#c1bdb4}.muted{color:#888b8d;font-size:12px}.stat{display:flex;
 <div class="overlay active" id="creationOverlay" role="dialog" aria-modal="true" aria-labelledby="creationTitle">
  <div class="panel">
   <h2>PRÓLOGO • CRÔNICAS DE DAGGERFORD</h2><h3 id="creationTitle">Quem chega à cidade?</h3>
-  <p>Antes de atravessar os portões, defina os traços básicos do seu personagem. Esta é uma ficha experimental da demo; escolhas de classe e progressão definitivas ficam para a versão completa.</p>
+  <p>Antes de atravessar os portões, defina os traços básicos do seu personagem. A classe escolhida é uma das doze classes do catálogo de Daggerford. Ela determina dado de vida, resistências, proficiências e perícias desde o nível 1.</p>
   <div class="field"><label for="heroName">Nome do personagem</label><input id="heroName" maxlength="22" value="Aventureiro" autocomplete="off"></div>
-  <div class="field"><label>Estilo de treinamento (apenas para o tutorial)</label>
-   <div class="choice-row" id="styleChoices">
-    <button class="choice" data-style="blade" aria-pressed="true">⚔ Lâmina<br><small>ataque firme</small></button>
-    <button class="choice" data-style="bow" aria-pressed="false">➶ Arco<br><small>golpe preciso</small></button>
-    <button class="choice" data-style="focus" aria-pressed="false">✧ Foco<br><small>energia arcana</small></button>
-   </div>
+  <div class="field"><label>Classe — escolha uma das doze classes tradicionais</label>
+   <div class="class-grid" id="classChoices" aria-label="Classes de personagem"></div>
+   <div class="class-detail" id="classDetails" aria-live="polite"></div>
+  </div>
+  <div class="field"><label id="skillChoiceLabel">Perícias de classe</label>
+   <div class="skill-grid" id="skillChoices"></div>
+   <p class="muted" id="skillChoiceHint">Escolha as perícias permitidas pela classe.</p>
   </div>
   <div class="field"><label>Traço de aparência</label><div class="choice-row" id="lookChoices">
    <button class="choice" data-look="cloak" aria-pressed="true">Manto escuro</button><button class="choice" data-look="leather" aria-pressed="false">Couro gasto</button><button class="choice" data-look="steel" aria-pressed="false">Armadura</button>
   </div></div>
-  <p class="muted">O estilo e a aparência podem ser revistos em versões futuras. Nenhuma escolha aqui altera o cânone ou define a classe oficial.</p>
+  <p class="muted">Atributos, raça, origem e equipamento inicial terão sua própria etapa de criação. Não serão preenchidos automaticamente nesta prévia.</p>
   <button class="primary" id="createHero">Entrar em Daggerford</button>
  </div>
 </div>
 <div class="overlay" id="battleOverlay" role="dialog" aria-modal="true" aria-labelledby="battleTitle">
  <div class="panel">
-  <div class="battle-top"><div><h2>TUTORIAL DE COMBATE</h2><h3 id="battleTitle">Um desafio na praça</h3></div><span class="muted">Treino • 1 contra 1</span></div>
+  <div class="battle-top"><div><h2>TUTORIAL DE COMBATE</h2><h3 id="battleTitle">Um desafio na praça</h3></div><span class="muted">Encontro didático • 1 contra 1</span></div>
   <p>Um sentinela de treino bloqueia o caminho. Aprenda a escolher suas ações. O resultado será lembrado pelos moradores.</p>
   <div class="battle-art"><div class="enemy-mark" aria-hidden="true">⚔</div></div>
   <div class="healthline"><span id="playerLabel">Aventureiro</span><span id="playerHpText">75 / 75 PV</span></div><div class="healthbar player"><i id="playerHpBar"></i></div>
@@ -193,17 +194,52 @@ p{margin:0;color:#c1bdb4}.muted{color:#888b8d;font-size:12px}.stat{display:flex;
 const hero=document.querySelector('#hero'),toast=document.querySelector('#toast'),objective=document.querySelector('#objective'),progress=document.querySelector('#progress');
 const points={estalagem:{x:560,y:450,label:'Estalagem',text:'A Estalagem recebe viajantes e guarda histórias de toda a região.'},peixaria:{x:925,y:405,label:'Peixaria',text:'O aroma de peixe defumado se mistura à névoa fria da praça.'},praca:{x:270,y:492,label:'Praça do Pé de Jambo',text:'O velho pé de jambo domina a praça. Pegadas recentes cruzam as pedras.'}};
 const seen=new Set();let toastTimer,moveFrame=0,heroPosition={x:520,y:525};
-let character={name:'Aventureiro',style:'blade',look:'cloak'},battle=null,lastOutcome=null,dialogueIndex=0,currentDialogueKey='none';
-const styleNames={blade:'Lâmina',bow:'Arco',focus:'Foco'};
+let character={name:'Aventureiro',classId:'barbarian',skills:[],look:'cloak',maxHp:12},battle=null,lastOutcome=null,dialogueIndex=0,currentDialogueKey='none';
+
+
+const classCatalog={
+ barbarian:{name:'Bárbaro',die:12,saves:['Força','Constituição'],armor:'Armaduras leves, médias e escudos',weapons:'Armas simples e marciais',skills:['Lidar com Animais','Atletismo','Intimidação','Natureza','Percepção','Sobrevivência'],count:2,guild:'Companhia do Juramento de Ferro',feature:'Fúria das Terras Brutas',desc:'A força da sobrevivência transforma dor em ímpeto de combate.'},
+ bard:{name:'Bardo',die:8,saves:['Destreza','Carisma'],armor:'Armaduras leves',weapons:'Armas simples, bestas de mão, espadas longas, rapieiras e espadas curtas',skills:['Acrobacia','Lidar com Animais','Arcanismo','Atletismo','Enganação','História','Intuição','Intimidação','Investigação','Medicina','Natureza','Percepção','Atuação','Persuasão','Religião','Prestidigitação','Furtividade','Sobrevivência'],count:3,guild:'Círculo das Vozes de Prata',feature:'Inspiração Errante',desc:'Palavras, arte e presença fortalecem aliados e abrem caminhos.'},
+ cleric:{name:'Clérigo',die:8,saves:['Sabedoria','Carisma'],armor:'Armaduras leves, médias e escudos',weapons:'Armas simples',skills:['História','Intuição','Medicina','Persuasão','Religião'],count:2,guild:'Santuário da Aurora',feature:'Bênção do Alvorecer',desc:'A fé canaliza proteção e restauração por meio de preces.'},
+ druid:{name:'Druida',die:8,saves:['Inteligência','Sabedoria'],armor:'Armaduras leves, médias e escudos',weapons:'Clavas, adagas, dardos, azagaias, maças, bordões, cimitarras, foices, fundas e lanças',skills:['Arcanismo','Lidar com Animais','Intuição','Medicina','Natureza','Percepção','Religião','Sobrevivência'],count:2,guild:'Círculo da Folha Antiga',feature:'Vínculo Verdejante',desc:'O mundo natural oferece sinais, memória e formas de resistência.'},
+ fighter:{name:'Guerreiro',die:10,saves:['Força','Constituição'],armor:'Armaduras leves, médias, pesadas e escudos',weapons:'Armas simples e marciais',skills:['Acrobacia','Lidar com Animais','Atletismo','História','Intuição','Intimidação','Percepção','Sobrevivência'],count:2,guild:'Companhia do Juramento de Ferro',feature:'Escola de Armas',desc:'Treinamento marcial, domínio de armas e disciplina de batalha.'},
+ monk:{name:'Monge',die:8,saves:['Força','Destreza'],armor:'Nenhuma',weapons:'Armas simples e espadas curtas',skills:['Acrobacia','Atletismo','História','Intuição','Religião','Furtividade'],count:2,guild:'Mosteiro da Palma Silenciosa',feature:'Disciplina Interior',desc:'Técnica corporal e foco interior sustentam movimento e defesa.'},
+ paladin:{name:'Paladino',die:10,saves:['Sabedoria','Carisma'],armor:'Armaduras leves, médias, pesadas e escudos',weapons:'Armas simples e marciais',skills:['Atletismo','Intuição','Intimidação','Medicina','Persuasão','Religião'],count:2,guild:'Santuário da Aurora',feature:'Voto da Aurora',desc:'Um compromisso sagrado orienta suas decisões e sua proteção aos outros.'},
+ ranger:{name:'Patrulheiro',die:10,saves:['Força','Destreza'],armor:'Armaduras leves, médias e escudos',weapons:'Armas simples e marciais',skills:['Lidar com Animais','Atletismo','Intuição','Investigação','Natureza','Percepção','Furtividade','Sobrevivência'],count:3,guild:'Círculo da Folha Antiga',feature:'Marca da Caçada',desc:'Rastreamento, leitura do terreno e precisão contra ameaças.'},
+ rogue:{name:'Ladino',die:8,saves:['Destreza','Inteligência'],armor:'Armaduras leves',weapons:'Armas simples, bestas de mão, espadas longas, rapieiras e espadas curtas',skills:['Acrobacia','Atletismo','Enganação','Intuição','Intimidação','Investigação','Percepção','Atuação','Persuasão','Prestidigitação','Furtividade'],count:4,guild:'Confraria da Mão Velada',feature:'Golpe Calculado',desc:'Precisão, leitura de oportunidades e perícia para agir onde outros falham.'},
+ sorcerer:{name:'Feiticeiro',die:6,saves:['Constituição','Carisma'],armor:'Nenhuma',weapons:'Adagas, dardos, fundas, bordões e bestas leves',skills:['Arcanismo','Enganação','Intuição','Intimidação','Persuasão','Religião'],count:2,guild:'Conclave das Sete Chamas',feature:'Centelha Inata',desc:'A magia nasce de uma fonte interior, não de estudo ou devoção.'},
+ warlock:{name:'Bruxo',die:8,saves:['Sabedoria','Carisma'],armor:'Armaduras leves',weapons:'Armas simples',skills:['Arcanismo','Enganação','História','Intimidação','Investigação','Natureza','Religião'],count:2,guild:'Conclave das Sete Chamas',feature:'Selo do Pacto',desc:'Um pacto concede poder arcano e cria uma relação que terá consequências narrativas.'},
+ wizard:{name:'Mago',die:6,saves:['Inteligência','Sabedoria'],armor:'Nenhuma',weapons:'Adagas, dardos, fundas, bordões e bestas leves',skills:['Arcanismo','História','Intuição','Investigação','Medicina','Religião'],count:2,guild:'Conclave das Sete Chamas',feature:'Caderno de Fórmulas',desc:'Estudo, preparação e domínio metódico da magia.'}
+};
+const classOrder=['barbarian','bard','cleric','druid','fighter','monk','paladin','ranger','rogue','sorcerer','warlock','wizard'];
+function renderClassChoices(){
+ const root=document.querySelector('#classChoices');root.innerHTML='';
+ classOrder.forEach(id=>{const c=classCatalog[id],b=document.createElement('button');b.type='button';b.className='class-choice';b.dataset.class=id;b.setAttribute('aria-pressed',id===character.classId?'true':'false');b.innerHTML='<strong>'+c.name+'</strong><small>d'+c.die+' · '+c.count+' perícias</small>';b.addEventListener('click',()=>selectClass(id));root.appendChild(b)});
+ renderClassDetails();
+}
+function selectClass(id){character.classId=id;character.skills=[];renderClassChoices();renderSkillChoices()}
+function renderClassDetails(){
+ const c=classCatalog[character.classId];if(!c)return;
+ document.querySelector('#classDetails').innerHTML='<strong>'+c.name+' · Nível 1</strong><p>'+c.desc+'</p><div class="class-facts"><span><b>Dado de vida</b>d'+c.die+'</span><span><b>Resistências</b>'+c.saves.join(' e ')+'</span><span><b>Armaduras</b>'+c.armor+'</span><span><b>Armas</b>'+c.weapons+'</span><span><b>Característica inicial</b>'+c.feature+'</span><span><b>Guilda de referência</b>'+c.guild+' (ingresso formal somente a partir do nível 5, após o rito)</span></div>';
+ document.querySelector('#skillChoiceLabel').textContent='Escolha '+c.count+' perícia(s) entre as opções da classe';
+}
+function renderSkillChoices(){
+ const c=classCatalog[character.classId],root=document.querySelector('#skillChoices');root.innerHTML='';
+ c.skills.forEach(skill=>{const label=document.createElement('label');label.className='skill-choice';const input=document.createElement('input');input.type='checkbox';input.checked=character.skills.includes(skill);input.addEventListener('change',()=>{if(input.checked){if(character.skills.length>=c.count){input.checked=false;notify('Esta classe permite escolher '+c.count+' perícias.');return}character.skills.push(skill)}else character.skills=character.skills.filter(x=>x!==skill);updateSkillHint()});label.append(input,document.createTextNode(skill));root.appendChild(label)});
+ updateSkillHint();
+}
+function updateSkillHint(){const c=classCatalog[character.classId];document.querySelector('#skillChoiceHint').textContent=character.skills.length+' / '+c.count+' perícias escolhidas. A proficiência será registrada na ficha da demonstração.';document.querySelector('#createHero').disabled=character.skills.length!==c.count}
+renderClassChoices();renderSkillChoices();
+
 function notify(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2600)}
 function moveTo(x,y){const sx=heroPosition.x,sy=heroPosition.y,dx=x-sx,dy=y-sy,dist=Math.hypot(dx,dy);if(moveFrame)cancelAnimationFrame(moveFrame);const duration=Math.max(260,Math.min(1050,dist*2.0)),started=performance.now();function step(now){const t=Math.min(1,(now-started)/duration),eased=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,px=sx+dx*eased,py=sy+dy*eased,bob=t<1?Math.sin(t*Math.PI*8)*Math.min(2.2,dist/45):0;hero.setAttribute('transform','translate('+px.toFixed(1)+' '+(py+bob).toFixed(1)+')');if(t<1)moveFrame=requestAnimationFrame(step);else{moveFrame=0;heroPosition={x,y};hero.setAttribute('transform','translate('+x+' '+y+')')}}moveFrame=requestAnimationFrame(step)}
 function interact(id){const p=points[id];if(!p)return;moveTo(p.x,p.y+45);seen.add(id);progress.textContent=seen.size+' / 3';objective.textContent=seen.size===3?'Você explorou os três pontos principais. Continue investigando Daggerford!':'Investigue: '+Object.keys(points).filter(k=>!seen.has(k)).map(k=>points[k].label).join(', ')+'.';notify(p.text)}
 document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>interact(b.dataset.action)));
 document.querySelectorAll('.hotspot').forEach(h=>{h.addEventListener('click',()=>interact(h.dataset.place));h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();interact(h.dataset.place)}})});
 document.querySelector('#world').addEventListener('click',e=>{if(e.target.closest('.hotspot'))return;const svg=e.currentTarget,pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse());if(p.y>465&&p.y<680&&p.x>35&&p.x<1065)moveTo(Math.round(p.x/10)*10,Math.round(p.y/10)*10)});
-function choose(group,attr){document.querySelectorAll('#'+group+' .choice').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#'+group+' .choice').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');character[attr]=b.dataset[attr==='style'?'style':'look']}))}
-choose('styleChoices','style');choose('lookChoices','look');
-document.querySelector('#createHero').addEventListener('click',()=>{const n=document.querySelector('#heroName').value.trim();character.name=n||'Aventureiro';hero.dataset.look=character.look;document.querySelector('#characterSummary').textContent=character.name;document.querySelector('#characterStyle').textContent='Nível 1 · Treinamento: '+styleNames[character.style];document.querySelector('#playerLabel').textContent=character.name;document.querySelector('#creationOverlay').classList.remove('active');objective.textContent='Conheça a praça. Quando estiver pronto, inicie o tutorial de combate.';document.querySelector('#cityStatus').textContent=character.name+' chegou à praça. Comerciantes e moradores seguem suas rotinas.';notify('Personagem criado. Bem-vindo a Daggerford.')});
+function chooseLook(){document.querySelectorAll('#lookChoices .choice').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#lookChoices .choice').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');character.look=b.dataset.look}))}
+chooseLook();
+document.querySelector('#createHero').addEventListener('click',()=>{const c=classCatalog[character.classId];if(character.skills.length!==c.count){notify('Escolha todas as perícias exigidas pela classe.');return}const n=document.querySelector('#heroName').value.trim();character.name=n||'Aventureiro';character.maxHp=c.die;hero.dataset.look=character.look;document.querySelector('#characterSummary').textContent=character.name+' — '+c.name;document.querySelector('#characterStyle').textContent='Nível 1 · '+c.feature;document.querySelector('#playerLabel').textContent=character.name;document.querySelector('#hudHp').textContent=character.maxHp+' / '+character.maxHp+' PV';document.querySelector('#creationOverlay').classList.remove('active');objective.textContent='Conheça a praça e converse com os moradores. O sentinela de treino está disponível.';document.querySelector('#cityStatus').textContent=character.name+', '+c.name+', chegou à praça. Comerciantes e moradores seguem suas rotinas.';notify('Ficha de nível 1 criada: '+c.name+'.')});
 function open(id){document.querySelector('#'+id).classList.add('active')}function close(id){document.querySelector('#'+id).classList.remove('active')}
 function startBattle(){battle={player:75,enemy:84,defending:false,potion:1,turn:0,ended:false};updateBattle('O sentinela ergue a arma. Escolha sua primeira ação.');open('battleOverlay')}
 function updateBattle(msg){document.querySelector('#playerHpText').textContent=Math.max(0,battle.player)+' / 75 PV';document.querySelector('#enemyHpText').textContent=Math.max(0,battle.enemy)+' / 84 PV';document.querySelector('#playerHpBar').style.width=Math.max(0,battle.player/75*100)+'%';document.querySelector('#enemyHpBar').style.width=Math.max(0,battle.enemy/84*100)+'%';document.querySelector('#battleLog').textContent=msg;document.querySelector('#potionAction').disabled=battle.potion<1||battle.ended;['attackAction','defendAction'].forEach(id=>document.querySelector('#'+id).disabled=battle.ended)}
