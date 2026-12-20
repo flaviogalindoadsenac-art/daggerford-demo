@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101216">
+<title>Crônicas de Daggerford — Demo visual</title>
+<style>
+:root{color-scheme:dark;--gold:#c6a46a;--ink:#0c0f13;--panel:#171b20;--muted:#a8a39a}
+*{box-sizing:border-box}body{margin:0;background:#090b0e;color:#e9e3d7;font:15px/1.45 Georgia,serif}
+.shell{max-width:1440px;margin:auto;padding:14px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.brand{letter-spacing:.16em;text-transform:uppercase;color:#d9c39a;font-size:12px}.top small{color:#8f9295}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:12px}.stage{position:relative;overflow:hidden;border:1px solid #4b4337;border-radius:10px;background:#15191c;box-shadow:0 20px 60px #000b;min-height:580px}
+.scene{display:block;width:100%;height:100%;min-height:580px;touch-action:manipulation}
+.hud{background:linear-gradient(180deg,#171b20f2,#101317f5);border:1px solid #39352e;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:14px}
+h1{font-size:20px;font-weight:normal;color:#e5d1aa;margin:0}h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 7px}
+p{margin:0;color:#c1bdb4}.muted{color:#888b8d;font-size:12px}.stat{display:flex;justify-content:space-between;color:#c9c2b5;font-size:13px}.bar{height:6px;background:#343638;border-radius:9px;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:#8d3435;width:82%}
+.action{background:#252a2e;border:1px solid #625640;color:#e8dcc5;padding:10px 12px;border-radius:6px;font:inherit;text-align:left;cursor:pointer}.action:active{transform:translateY(1px);background:#353a3e}.actions{display:grid;gap:7px}
+#toast{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:#111820eF;border:1px solid #8c744d;color:#f0dfbd;padding:9px 16px;border-radius:5px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%;text-align:center}#toast.show{opacity:1}
+#hero{transition:transform .24s ease;filter:drop-shadow(0 6px 5px #000b)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;color:#92918b;font:11px Arial,sans-serif;margin-top:8px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#c69b5d;margin-right:5px}
+.footer{color:#777a7c;font:11px Arial,sans-serif;margin:12px 2px}
+.mobilebar{display:none}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.stage,.scene{min-height:56vh}.hud{display:grid;grid-template-columns:1fr 1fr}.hud .intro{grid-column:1/-1}.mobilebar{display:flex;gap:8px;justify-content:center}.top small{display:none}}
+@media(max-width:480px){.shell{padding:7px}.stage,.scene{min-height:54vh}.hud{padding:12px;gap:10px}.hud h1{font-size:18px}.mobilebar button{flex:1;text-align:center}}
+</style>
+</head>
+<body><main class="shell">
+<header class="top"><div><div class="brand">Crônicas de Daggerford</div><small>Uma prévia interativa do mundo — fantasia sombria 2.5D</small></div><small>DEMO VISUAL • BUILD 0.1</small></header>
+<div class="layout">
+<section class="stage" aria-label="Mapa interativo de Daggerford">
+<svg class="scene" id="world" viewBox="0 0 1100 700" role="img" aria-label="Praça medieval sombria de Daggerford, com estalagem, peixaria, casas de pedra e névoa">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#151d25"/><stop offset=".62" stop-color="#30332f"/><stop offset="1" stop-color="#1a201e"/></linearGradient>
+ <linearGradient id="ground" x2=".3" y2="1"><stop stop-color="#55534a"/><stop offset="1" stop-color="#222927"/></linearGradient>
+ <linearGradient id="roof" x2=".7" y2="1"><stop stop-color="#765044"/><stop offset=".5" stop-color="#49332f"/><stop offset="1" stop-color="#211f20"/></linearGradient>
+ <linearGradient id="stone" x2="1" y2="1"><stop stop-color="#77766c"/><stop offset=".55" stop-color="#454b49"/><stop offset="1" stop-color="#272e2e"/></linearGradient>
+ <linearGradient id="warm" x2="0" y2="1"><stop stop-color="#f7c879" stop-opacity=".9"/><stop offset="1" stop-color="#ad632d" stop-opacity=".12"/></linearGradient>
+ <radialGradient id="mist"><stop stop-color="#bdc0ad" stop-opacity=".24"/><stop offset="1" stop-color="#bdc0ad" stop-opacity="0"/></radialGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="16"/></filter>
+ <filter id="glow"><feGaussianBlur stdDeviation="8"/></filter>
+ <pattern id="cobble" width="76" height="40" patternUnits="userSpaceOnUse"><path d="M2 9 Q18 2 34 9L39 20 31 29 8 27 2 18Z M42 30l7-10 22 1 4 11-8 7-20-1Z" fill="none" stroke="#a6a18e" stroke-opacity=".12" stroke-width="2"/></pattern>
+ <g id="window"><path d="M0 0h23v37H0z" fill="#171d20" stroke="#161819" stroke-width="4"/><path d="M3 4h17v29H3z" fill="#bd8a51"/><path d="M11 4v29M3 19h17" stroke="#302b25" stroke-width="3"/><path d="M-7 39h37" stroke="#242321" stroke-width="5"/></g>
+</defs>
+<rect width="1100" height="700" fill="url(#sky)"/>
+<!-- far ridge, mist and distant settlement -->
+<path d="M0 250L110 184 210 222 350 150 475 220 590 165 730 222 870 158 1010 220 1100 180V430H0Z" fill="#1a2426"/>
+<g opacity=".55" fill="#303a38"><path d="M70 238l40-80 48 80zM180 245l48-110 55 110zM850 242l52-98 55 98zM960 244l35-76 55 76z"/></g>
+<ellipse cx="550" cy="340" rx="560" ry="170" fill="url(#mist)" filter="url(#blur)"/>
+<!-- old town wall -->
+<path d="M0 325L110 294 110 258 150 242 190 260 190 286 365 265 365 236 410 218 455 238 455 271 650 252 650 220 700 200 750 223 750 252 930 270 930 239 975 220 1020 242 1020 286 1100 302V435H0Z" fill="#303938" stroke="#171f20" stroke-width="8"/>
+<path d="M0 322L110 292 110 308 0 341M190 285L365 265 365 281 190 301M455 271L650 252 650 268 455 287M750 252L930 270 930 286 750 270" fill="#59605a" opacity=".6"/>
+<!-- ground plane -->
+<path d="M0 360L550 280 1100 360V700H0Z" fill="url(#ground)"/>
+<path d="M0 360L550 280 1100 360V700H0Z" fill="url(#cobble)"/>
+<path d="M0 480L550 365 1100 480" stroke="#9c927d" stroke-opacity=".14" stroke-width="6" fill="none"/>
+<!-- left timber house -->
+<g>
+ <path d="M80 365V226L205 170 328 224V367Z" fill="url(#stone)" stroke="#171c1d" stroke-width="8"/>
+ <path d="M58 233L203 147 350 224 322 244 205 185 88 252Z" fill="url(#roof)" stroke="#191b1c" stroke-width="8"/>
+ <path d="M203 151V179M91 235L203 171 323 234" stroke="#a17b60" stroke-opacity=".4" stroke-width="5"/>
+ <path d="M102 265h205M100 340h211M125 218v144M285 218v145" stroke="#272d2b" stroke-width="7"/>
+ <use href="#window" x="115" y="268"/><use href="#window" x="245" y="268"/>
+ <path d="M180 300h45v67h-45z" fill="#181d1e" stroke="#171819" stroke-width="5"/><path d="M185 304h35v59h-35z" fill="#a96b3d" opacity=".5"/>
+ <path d="M88 367L205 388 322 367" fill="#242927"/>
+</g>
+<!-- inn, main focal building -->
+<g>
+ <path d="M360 405V190L560 105 760 190V405Z" fill="url(#stone)" stroke="#151a1b" stroke-width="10"/>
+ <path d="M332 194L560 80 790 194 760 218 560 119 360 218Z" fill="url(#roof)" stroke="#171819" stroke-width="9"/>
+ <path d="M386 205L560 130 735 205" stroke="#a88769" stroke-opacity=".5" stroke-width="5" fill="none"/>
+ <path d="M400 245H720M385 355H735" stroke="#252b2b" stroke-width="8"/>
+ <path d="M424 196V405M695 196V405" stroke="#303432" stroke-width="9"/>
+ <use href="#window" x="410" y="248"/><use href="#window" x="685" y="248"/>
+ <path d="M520 292h80v114h-80z" fill="#151a1b" stroke="#16191a" stroke-width="8"/>
+ <path d="M527 299h66v104h-66z" fill="url(#warm)"/>
+ <path d="M560 298v105" stroke="#2c2520" stroke-width="5"/>
+ <path d="M492 276h136l-13 29H505Z" fill="#2a201e" stroke="#17191a" stroke-width="4"/>
+ <path d="M501 277l7-25h112l8 25Z" fill="#5b3c31" stroke="#17191a" stroke-width="4"/>
+ <text x="560" y="271" text-anchor="middle" fill="#e0c28c" font-size="16" letter-spacing="4" font-family="Georgia">A ESTALAGEM</text>
+ <path d="M345 405L560 438 777 405" fill="#1b2121"/>
+</g>
+<!-- fishmonger on right -->
+<g>
+ <path d="M805 376V240L925 188 1043 242V377Z" fill="#555c58" stroke="#171b1b" stroke-width="8"/>
+ <path d="M784 244L925 168 1065 244 1040 261 925 199 810 261Z" fill="#394144" stroke="#171819" stroke-width="8"/>
+ <path d="M832 282h185v85H832z" fill="#242a2b" stroke="#171a1b" stroke-width="6"/>
+ <path d="M842 291h165v68H842z" fill="#a47c50" opacity=".28"/>
+ <path d="M865 295v65M980 295v65M842 327h165" stroke="#34302a" stroke-width="5"/>
+ <path d="M860 309q16-17 34 0-18 17-34 0m64 0q16-17 34 0-18 17-34 0" fill="#9aabb0" stroke="#293235" stroke-width="3"/>
+ <text x="925" y="229" text-anchor="middle" fill="#d1c3a7" font-size="13" letter-spacing="3" font-family="Georgia">PEIXARIA</text>
+</g>
+<!-- street lanterns -->
+<g stroke="#1b2020" stroke-width="8" fill="none"><path d="M320 340V240M320 244h35M780 345V245M780 249h-35"/></g>
+<g><path d="M342 239h27v42h-27zM752 244h27v42h-27z" fill="#282622" stroke="#151819" stroke-width="4"/><path d="M346 245h19v29h-19zM756 250h19v29h-19z" fill="url(#warm)"/><ellipse cx="355" cy="262" rx="35" ry="48" fill="#e0a85d" opacity=".17" filter="url(#glow)"/><ellipse cx="765" cy="267" rx="35" ry="48" fill="#e0a85d" opacity=".17" filter="url(#glow)"/></g>
+<!-- central tree and stone well -->
+<g>
+ <path d="M270 430q-20-45-6-77l-10-33 31 20 13-38 10 39 29-17-18 41q8 36-8 69Z" fill="#242b27"/>
+ <g fill="#35413a" stroke="#1a2420" stroke-width="7"><circle cx="278" cy="314" r="43"/><circle cx="242" cy="340" r="32"/><circle cx="310" cy="350" r="35"/></g>
+ <path d="M250 431l47-4 22 28-15 29-64-5-13-25Z" fill="#62645b" stroke="#252b29" stroke-width="7"/><ellipse cx="276" cy="432" rx="26" ry="10" fill="#171d1d" stroke="#8c8b7e" stroke-width="4"/>
+</g>
+<!-- foreground rubble and puddles -->
+<g fill="#141b1b" opacity=".7"><ellipse cx="160" cy="570" rx="95" ry="15"/><ellipse cx="860" cy="575" rx="115" ry="17"/><ellipse cx="550" cy="625" rx="160" ry="17"/></g>
+<g fill="#788078" opacity=".22"><path d="M90 558l58-8 20 9-60 8zM825 555l77-7 26 9-75 8zM460 622l65-7 48 8-67 9z"/></g>
+<!-- labels and interaction markers -->
+<g class="hotspot" data-place="estalagem" tabindex="0" role="button" aria-label="Investigar a Estalagem"><circle cx="560" cy="450" r="22" fill="#d2a766" opacity=".18"/><circle cx="560" cy="450" r="8" fill="#d8b878" stroke="#fff0c9" stroke-width="2"/><text x="560" y="482" text-anchor="middle" fill="#ead8b8" font-size="14">Estalagem</text></g>
+<g class="hotspot" data-place="peixaria" tabindex="0" role="button" aria-label="Visitar a Peixaria"><circle cx="925" cy="405" r="19" fill="#d2a766" opacity=".18"/><circle cx="925" cy="405" r="7" fill="#d8b878" stroke="#fff0c9" stroke-width="2"/><text x="925" y="438" text-anchor="middle" fill="#ead8b8" font-size="14">Peixaria</text></g>
+<g class="hotspot" data-place="praca" tabindex="0" role="button" aria-label="Explorar a Praça do Pé de Jambo"><circle cx="270" cy="492" r="19" fill="#d2a766" opacity=".18"/><circle cx="270" cy="492" r="7" fill="#d8b878" stroke="#fff0c9" stroke-width="2"/><text x="270" y="525" text-anchor="middle" fill="#ead8b8" font-size="14">Praça do Pé de Jambo</text></g>
+<!-- player marker -->
+<g id="hero" transform="translate(520 525)">
+ <ellipse cy="15" rx="22" ry="8" fill="#050708" opacity=".75"/>
+ <path d="M-12-4l-5 22h12l3-15 5 15h12L9-5Z" fill="#272b2d" stroke="#101314" stroke-width="3"/>
+ <path d="M-15-5l-2-19 17-12 18 13-4 23-15 7Z" fill="#54463c" stroke="#171a1a" stroke-width="3"/>
+ <path d="M-16-24L0-44 19-25 13-9-12-9Z" fill="#9a8264" stroke="#171819" stroke-width="4"/>
+ <path d="M-12-26L0-44 16-27" stroke="#c0a17b" stroke-width="4" fill="none"/>
+ <path d="M-17-11l-10 14 8 5 13-15M15-12l13 13-7 7-13-14" fill="#423a33" stroke="#151819" stroke-width="3"/>
+ <path d="M-7-42L0-49 8-41" fill="#b7a27f"/>
+ <circle cy="-29" r="2.5" fill="#e4c78f"/>
+</g>
+<g opacity=".22" fill="#d9d2bd"><ellipse cx="120" cy="470" rx="180" ry="48" filter="url(#blur)"/><ellipse cx="940" cy="510" rx="190" ry="45" filter="url(#blur)"/></g>
+<rect width="1100" height="700" fill="none" stroke="#a68b61" stroke-opacity=".22" stroke-width="4"/>
+</svg><div id="toast" role="status"></div></section>
+<aside class="hud">
+<div class="intro"><h1>Praça do Pé de Jambo</h1><p class="muted">Daggerford • início da tarde • céu encoberto</p></div>
+<div><h2>Personagem</h2><p>Viajante de Daggerford</p><div class="stat"><span>Vitalidade</span><span>82 / 100</span></div><div class="bar"><i></i></div><p class="muted" style="margin-top:7px">Nível 1 · Classe em definição</p></div>
+<div><h2>Objetivo atual</h2><p id="objective">Explore a praça e conheça os estabelecimentos próximos.</p></div>
+<div><h2>Interações</h2><div class="actions"><button class="action" data-action="estalagem">Investigar a Estalagem</button><button class="action" data-action="peixaria">Visitar a Peixaria</button><button class="action" data-action="praca">Explorar a Praça</button></div></div>
+<div><h2>Controles</h2><p class="muted">Toque ou clique no chão para caminhar. Selecione os pontos de interesse para interagir. No celular, use também os botões acima.</p></div>
+<div class="stat"><span>Progresso da demo</span><span id="progress">0 / 3</span></div>
+</aside></div>
+<div class="mobilebar"><button class="action" data-action="praca">Praça</button><button class="action" data-action="estalagem">Estalagem</button><button class="action" data-action="peixaria">Peixaria</button></div>
+<div class="legend"><span><i class="dot"></i>Ponto de interação</span><span>Prévia visual experimental — não representa ainda o gameplay final</span></div>
+<footer class="footer">Protótipo de navegador independente do executável Godot. Arte vetorial original para estudo de composição, atmosfera e interface; nenhum recurso de Diablo ou Baldur’s Gate foi copiado.</footer>
+</main>
+<script>
+const hero=document.querySelector('#hero'),toast=document.querySelector('#toast'),objective=document.querySelector('#objective'),progress=document.querySelector('#progress');
+const points={estalagem:{x:560,y:450,label:'Estalagem',text:'A Estalagem recebe viajantes e guarda histórias de toda a região.'},peixaria:{x:925,y:405,label:'Peixaria',text:'O aroma de peixe defumado se mistura à névoa fria da praça.'},praca:{x:270,y:492,label:'Praça do Pé de Jambo',text:'O velho pé de jambo domina a praça. Pegadas recentes cruzam as pedras.'}};
+const seen=new Set();let toastTimer;
+function notify(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2600)}
+function moveTo(x,y){hero.setAttribute('transform',`translate(${x} ${y})`)}
+function interact(id){const p=points[id];if(!p)return;moveTo(p.x,p.y+45);seen.add(id);progress.textContent=seen.size+' / 3';objective.textContent=seen.size===3?'Você explorou os três pontos principais. Continue investigando Daggerford!':'Investigue: '+Object.keys(points).filter(k=>!seen.has(k)).map(k=>points[k].label).join(', ')+'.';notify(p.text)}
+document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>interact(b.dataset.action)));
+document.querySelectorAll('.hotspot').forEach(h=>{h.addEventListener('click',()=>interact(h.dataset.place));h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();interact(h.dataset.place)}})});
+document.querySelector('#world').addEventListener('click',e=>{if(e.target.closest('.hotspot'))return;const svg=e.currentTarget,pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse());if(p.y>465&&p.y<680&&p.x>35&&p.x<1065)moveTo(Math.round(p.x/10)*10,Math.round(p.y/10)*10)});
+</script></body></html>
