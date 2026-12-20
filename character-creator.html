@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0c0e">
+<title>Crônicas de Daggerford — Forja do Herói</title>
+<style>
+:root{color-scheme:dark;--gold:#d4ad68;--gold2:#8d6738;--ink:#0b0c0e;--paper:#e9dfcc;--muted:#aaa08e;--edge:#685237}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090b0d;color:var(--paper);font-family:Georgia,'Times New Roman',serif}
+body{background:radial-gradient(ellipse at 48% 45%,#41434a 0,#1b1d22 44%,#090b0d 100%)}\n.rotate-message{display:none}
+button,input,select{font:inherit}button{color:inherit}
+.frame{height:100dvh;min-height:430px;display:grid;grid-template-columns:clamp(180px,18vw,270px) minmax(250px,1fr) clamp(340px,35vw,530px);grid-template-rows:1fr 64px;gap:0;position:relative;isolation:isolate}
+.scene{grid-column:1/4;grid-row:1/3;position:relative;z-index:-1;overflow:hidden;background:linear-gradient(180deg,#7f8b9a 0%,#b5b6b1 24%,#555b5c 48%,#171a1c 100%)}
+.scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090a0cd9 0%,transparent 24%,transparent 65%,#08090bdc 100%),linear-gradient(0deg,#08090bf2 0%,transparent 28%,transparent 75%,#0b0c0e55 100%);pointer-events:none}
+.scene svg{width:100%;height:100%;display:block}
+.brand{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:4;text-align:center;white-space:nowrap;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#e3c78e;text-shadow:0 2px 7px #000}
+.panel{position:relative;z-index:2;align-self:stretch;margin:14px 0 10px;background:linear-gradient(145deg,#171513f5,#08090bf7 72%);border:1px solid #a17a47;border-radius:7px;box-shadow:0 8px 32px #000b,inset 0 0 0 1px #4b3928,inset 0 0 22px #000;min-height:0;overflow:hidden}
+.panel:before{content:"";position:absolute;inset:4px;border:1px solid #55422d;pointer-events:none}
+.classes{grid-column:1;grid-row:1;padding:20px 12px 14px;margin-left:12px;margin-right:5px;display:flex;flex-direction:column}
+.panel-title{text-align:center;font-size:clamp(18px,1.5vw,24px);font-weight:normal;color:#ead6ad;margin:0 0 13px;text-shadow:0 2px 4px #000}
+.class-list{display:flex;flex-direction:column;gap:5px;overflow-y:auto;min-height:0;padding:2px 2px 6px;scrollbar-width:thin;scrollbar-color:#725632 #171513}
+.class-option{display:flex;align-items:center;gap:9px;min-height:42px;padding:6px 9px;border:1px solid #4b4031;border-radius:5px;background:linear-gradient(90deg,#26221d,#111214);color:#d8c9ad;text-align:left;cursor:pointer;transition:.15s;box-shadow:inset 0 1px #ffffff0a}
+.class-option:hover{border-color:#9a794b;background:#30271c}.class-option[aria-pressed=true]{border-color:#f0bd62;color:#fff1d4;background:linear-gradient(90deg,#795024,#302016 80%);box-shadow:0 0 12px #e39c3e88,inset 0 0 0 1px #ffd78b66}
+.class-icon{width:28px;height:28px;flex:0 0 28px;display:grid;place-items:center;border:1px solid #80623c;border-radius:50%;color:#d8b77d;font-size:17px}
+.class-name{font-size:clamp(13px,1.15vw,17px)}
+.hero-stage{grid-column:2;grid-row:1;position:relative;display:flex;align-items:end;justify-content:center;min-width:0;overflow:hidden}
+.hero-stage:before{content:"";position:absolute;inset:auto 6% 0;width:88%;height:18%;background:radial-gradient(ellipse,#090909b8,transparent 70%)}
+.hero-caption{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:2;text-align:center;white-space:nowrap;text-shadow:0 2px 8px #000}
+.hero-caption strong{display:block;font-size:clamp(20px,2vw,30px);font-weight:normal;color:#f0dfbd}.hero-caption small{font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#e2bd7b}
+.hero-svg{height:92%;max-height:780px;width:auto;max-width:100%;filter:drop-shadow(0 12px 20px #000a);position:relative;z-index:1}
+.creator{grid-column:3;grid-row:1;padding:16px clamp(12px,1.8vw,25px) 12px;margin-right:12px;margin-left:5px;display:flex;flex-direction:column}
+.creator .panel-title{font-size:clamp(18px,1.6vw,25px);margin:0 0 10px}
+.creator-scroll{overflow-y:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#725632 #171513;padding:2px 3px 10px}
+.identity{display:grid;grid-template-columns:38% 1fr;gap:12px;margin-bottom:10px}
+.portrait{border:1px solid #a78350;background:linear-gradient(145deg,#29231b,#08090b);padding:4px;min-height:150px;box-shadow:inset 0 0 12px #000}
+.portrait svg{width:100%;height:100%;min-height:150px;display:block}
+.fields{display:flex;flex-direction:column;gap:8px}
+.field label,.section-label{display:block;color:#e0c99e;font-size:clamp(12px,1vw,15px);margin:0 0 4px}
+.field input,.field select{width:100%;height:35px;padding:5px 9px;border:1px solid #82633f;border-radius:4px;background:#090a0c;color:#f0e5d3;outline:none}
+.field input:focus,.field select:focus{border-color:#e9bd71;box-shadow:0 0 0 2px #d49c4933}
+.name-row{display:flex;gap:5px}.name-row input{min-width:0;flex:1}.dice{width:36px;flex:0 0 36px;border:1px solid #967348;background:#211a13;border-radius:5px;color:#edce91;cursor:pointer;font-size:19px}
+.helper{font:10px/1.35 Arial,sans-serif;color:#9b9282;margin-top:3px}
+.section{border-top:1px solid #5d492f;padding-top:8px;margin-top:7px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
+.section-head .section-label{margin:0}
+.appearance-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.face{height:65px;border:1px solid #62513a;border-radius:4px;background:linear-gradient(145deg,#34302b,#0d0e10);cursor:pointer;position:relative;overflow:hidden;padding:0}
+.face svg{width:100%;height:100%;display:block}.face[aria-pressed=true]{border:2px solid #edb75f;box-shadow:0 0 12px #d88b36aa}
+.face[aria-pressed=true]:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 10px #f4c87866;pointer-events:none}
+.palette-row{display:flex;gap:5px;flex-wrap:wrap}
+.swatch{width:27px;height:27px;border-radius:4px;border:1px solid #7d756a;cursor:pointer;position:relative}
+.swatch[aria-pressed=true]{outline:2px solid #e6b760;outline-offset:2px}
+.lower-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.note{margin-top:8px;padding:7px 9px;border-left:2px solid #a47b43;background:#17130f;color:#b9ad99;font:10px/1.35 Arial,sans-serif}
+.bottom{grid-column:1/4;grid-row:2;display:flex;align-items:center;justify-content:space-between;padding:0 20px 10px;z-index:5;pointer-events:none}
+.nav-btn{pointer-events:auto;min-width:150px;padding:10px 17px;border:1px solid #a17a47;border-radius:5px;background:linear-gradient(180deg,#292019,#090a0c);box-shadow:0 4px 12px #000b,inset 0 0 0 1px #4a3825;color:#e9d6b2;cursor:pointer;font-size:17px}
+.nav-btn.primary{min-width:210px;background:linear-gradient(180deg,#39495a,#101a28);border-color:#d3a65e;box-shadow:0 0 12px #000,inset 0 0 0 1px #81633b;color:#fff0d0}
+.nav-btn:disabled{opacity:.4;cursor:not-allowed}
+.toast{position:absolute;z-index:10;left:50%;bottom:78px;transform:translateX(-50%);padding:10px 16px;background:#11100ef2;border:1px solid #a17a47;border-radius:5px;color:#f0dfbd;box-shadow:0 8px 24px #000b;max-width:min(90vw,520px);text-align:center;font-size:13px}
+@media(max-width:900px) and (orientation:landscape){.frame{grid-template-columns:155px minmax(170px,1fr) 310px;grid-template-rows:1fr 54px}.classes{margin:8px 3px 6px 7px;padding:12px 7px}.class-option{min-height:34px;padding:4px 5px;gap:6px}.class-icon{width:23px;height:23px;flex-basis:23px;font-size:14px}.creator{margin:8px 7px 6px 3px;padding:10px}.creator .panel-title{font-size:18px;margin-bottom:5px}.identity{grid-template-columns:34% 1fr;gap:7px}.portrait,.portrait svg{min-height:118px}.field label,.section-label{font-size:12px}.field input,.field select{height:29px;font-size:12px}.face{height:48px}.swatch{width:21px;height:21px}.hero-svg{height:85%}.nav-btn{min-width:120px;padding:7px 12px;font-size:14px}.nav-btn.primary{min-width:170px}}
+@media(orientation:portrait){.frame{display:block;height:100dvh;overflow:auto}.scene{position:fixed;inset:0}.brand{top:12px}.rotate-message{position:fixed;z-index:20;inset:0;display:grid;place-items:center;background:#08090cf2;text-align:center;padding:32px;font-size:19px;color:#f0dfbd}.rotate-message span{display:block;font:12px Arial,sans-serif;color:#aaa08e;margin-top:12px}.panel,.hero-stage,.bottom{display:none}}
+@media(max-height:520px) and (orientation:landscape){.hero-svg{height:82%}.creator{padding-top:7px}.creator .panel-title{font-size:16px}.identity{margin-bottom:4px}.portrait,.portrait svg{min-height:96px}.face{height:41px}.section{padding-top:5px;margin-top:4px}.bottom{padding-bottom:5px}}
+</style>
+</head>
+<body>
+<div class="rotate-message">Vire seu dispositivo para jogar em paisagem.<span>Daggerford foi concebida para exploração horizontal.</span></div>
+<div class="frame">
+<div class="scene" aria-hidden="true">
+<svg viewBox="0 0 1200 850" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#8e9aa9"/><stop offset=".55" stop-color="#c1b7a5"/><stop offset="1" stop-color="#4a4a46"/></linearGradient><linearGradient id="stone" x2="0" y2="1"><stop stop-color="#77736a"/><stop offset="1" stop-color="#25282a"/></linearGradient><linearGradient id="flag" x2="1" y2="1"><stop stop-color="#642b2d"/><stop offset="1" stop-color="#170f13"/></linearGradient><filter id="mist"><feGaussianBlur stdDeviation="20"/></filter></defs>
+<rect width="1200" height="850" fill="url(#sky)"/><path d="M0 300 Q160 170 330 290 T650 250 T1200 260 V550 H0Z" fill="#626968" opacity=".55"/><g fill="#333b3b" opacity=".55"><path d="M0 430L150 300 270 420 400 275 560 430 720 300 900 420 1080 285 1200 390V650H0Z"/><path d="M0 500L160 380 290 500 470 360 610 520 800 380 960 510 1120 390 1200 440V700H0Z" fill="#4a4d49"/></g>
+<g fill="#d1c5ae" opacity=".65" filter="url(#mist)"><ellipse cx="250" cy="300" rx="190" ry="35"/><ellipse cx="890" cy="270" rx="230" ry="42"/></g>
+<g fill="#3a3733" stroke="#262728" stroke-width="8"><path d="M710 430V170H755V120H770V170H805V430Z"/><path d="M760 430V80H795V42H812V80H840V430Z"/><path d="M840 430V200H880V150H896V200H930V430Z"/><path d="M690 220H950V255H690Z"/></g>
+<g fill="#858078"><path d="M760 180h22v35h-22zM812 110h20v42h-20zM875 225h20v32h-20z"/></g>
+<g stroke="#272323" stroke-width="8"><path d="M100 230V620M1080 190V620"/></g><path d="M100 250Q185 265 240 240L225 455Q170 510 115 455Z" fill="url(#flag)" stroke="#b18a54" stroke-width="4"/><path d="M1080 210Q1010 240 955 215L970 450Q1025 495 1070 450Z" fill="url(#flag)" stroke="#b18a54" stroke-width="4"/>
+<g fill="#c6a46a" opacity=".8"><path d="M170 300l20 40 35 8-35 15-20 40-18-40-35-15 35-8z"/><path d="M1015 300l20 40 35 8-35 15-20 40-18-40-35-15 35-8z"/></g>
+<path d="M0 610Q260 555 450 625T850 610T1200 600V850H0Z" fill="url(#stone)"/><path d="M0 720Q280 655 520 730T1000 700T1200 730V850H0Z" fill="#242628"/><g stroke="#a69a83" stroke-width="4" opacity=".32" fill="none"><path d="M0 690Q300 640 600 710T1200 690M0 770Q300 730 600 780T1200 760M180 620l-40 230M390 610l-20 240M900 620l20 230"/></g>
+<g fill="#d9a35b" opacity=".6"><circle cx="90" cy="560" r="3"/><circle cx="275" cy="520" r="2"/><circle cx="1000" cy="560" r="3"/><circle cx="1110" cy="480" r="2"/></g>
+</svg>
+</div>
+<div class="brand">Crônicas de Daggerford · Forja do Herói</div>
+<aside class="panel classes"><h1 class="panel-title">Classes</h1><div class="class-list" id="classList"></div></aside>
+<section class="hero-stage" aria-label="Prévia do guerreiro">
+<svg class="hero-svg" viewBox="0 0 420 760" role="img" aria-label="Silhueta ilustrativa de Ikser com armadura de guerreiro">
+<defs><linearGradient id="cape" x2="1" y2="1"><stop stop-color="#5a2529"/><stop offset=".6" stop-color="#21171b"/><stop offset="1" stop-color="#090b0e"/></linearGradient><linearGradient id="armor" x2="1" y2="1"><stop stop-color="#c0ad8b"/><stop offset=".25" stop-color="#61594e"/><stop offset=".55" stop-color="#272a2a"/><stop offset="1" stop-color="#9b8665"/></linearGradient><linearGradient id="skin" x2="1" y2="1"><stop stop-color="#d5a77f"/><stop offset=".5" stop-color="#93664b"/><stop offset="1" stop-color="#4b3027"/></linearGradient><linearGradient id="steel" x2="0" y2="1"><stop stop-color="#e2d4b6"/><stop offset=".4" stop-color="#68665f"/><stop offset="1" stop-color="#262a2c"/></linearGradient></defs>
+<ellipse cx="212" cy="720" rx="145" ry="24" fill="#050607" opacity=".8"/>
+<path d="M120 230Q68 285 88 475L55 660Q130 694 202 654L230 360Q260 515 305 672Q365 688 390 655L330 420Q358 280 270 220Z" fill="url(#cape)" stroke="#8a6946" stroke-width="5"/>
+<path d="M148 226Q210 196 278 235L314 405 284 555 140 550 105 390Z" fill="url(#armor)" stroke="#c0a476" stroke-width="7"/>
+<path d="M155 240L205 268 250 238 286 325 238 370 166 355 122 315Z" fill="#4c2025" stroke="#c3a16e" stroke-width="5"/>
+<path d="M175 290L210 315 246 290 260 470 215 525 164 470Z" fill="#252729" stroke="#8f7856" stroke-width="5"/>
+<path d="M190 315l20 20 20-20-8 80h-24Z" fill="#a58a60"/>
+<path d="M140 235Q96 230 82 300L58 440Q76 470 112 450L155 325Z" fill="url(#armor)" stroke="#a98d61" stroke-width="7"/>
+<path d="M270 238Q320 220 340 300L366 420Q347 455 312 441L276 330Z" fill="url(#armor)" stroke="#a98d61" stroke-width="7"/>
+<path d="M65 430L105 438 122 555 95 625 57 610 43 525Z" fill="url(#steel)" stroke="#a68a61" stroke-width="5"/>
+<path d="M310 430L362 420 389 535 365 620 325 610 300 520Z" fill="url(#steel)" stroke="#a68a61" stroke-width="5"/>
+<path d="M145 530L282 530 305 660 260 690 205 680 154 698 120 670Z" fill="url(#armor)" stroke="#b59a6b" stroke-width="6"/>
+<path d="M145 650L205 652 198 735 116 744 91 724Z" fill="#25282a" stroke="#8e7856" stroke-width="6"/>
+<path d="M230 650L290 645 345 724 326 745 240 736Z" fill="#24272a" stroke="#8e7856" stroke-width="6"/>
+<path d="M142 555H283M142 575H286" stroke="#d1b37d" stroke-width="8"/><path d="M185 554l25 25 25-25" fill="none" stroke="#e1c48c" stroke-width="4"/>
+<path d="M165 105Q158 55 205 48Q260 40 276 94L264 170Q245 208 205 202Q165 194 157 152Z" fill="url(#skin)" stroke="#352a24" stroke-width="6"/>
+<path d="M156 105Q145 60 187 37Q238 13 274 65L277 112Q248 79 218 82Q188 100 160 135Z" fill="#b9b7ae" stroke="#4d4a43" stroke-width="7"/>
+<path d="M168 65q15-35 35-20m-6 16q30-30 51-4m-28 11q30-19 48 7" fill="none" stroke="#e0ddd2" stroke-width="9" stroke-linecap="round"/>
+<path d="M169 125Q185 115 199 124M226 123Q245 111 259 120" stroke="#2c211c" stroke-width="6" fill="none"/><ellipse cx="188" cy="128" rx="5" ry="4" fill="#c59a60"/><ellipse cx="244" cy="126" rx="5" ry="4" fill="#c59a60"/>
+<path d="M211 128l-8 31 16 3" fill="none" stroke="#573a2d" stroke-width="5"/>
+<path d="M174 154Q206 184 250 151Q248 202 212 208Q178 198 174 154Z" fill="#554239"/><path d="M181 163Q209 180 244 160" stroke="#d1c4b1" stroke-width="5" fill="none"/>
+<path d="M165 202Q207 225 264 201L283 246 151 251Z" fill="#272729" stroke="#b59b6c" stroke-width="6"/>
+<path d="M92 275l47-43 36 27-39 63-54-9ZM275 258l40-27 34 48-42 48-45-33Z" fill="url(#steel)" stroke="#c0a475" stroke-width="6"/>
+<path d="M108 288l30-27m153 3l28 30" stroke="#e1cfaa" stroke-width="5"/>
+<path d="M50 450L17 660" stroke="#4a4a49" stroke-width="12"/><path d="M15 658L4 698 28 704 44 665Z" fill="#b7b4a9"/><path d="M15 658L4 698" stroke="#e6dfd0" stroke-width="5"/>
+<path d="M120 370l-25 160m190-150l25 160" stroke="#d2b47e" stroke-width="3" opacity=".7"/>
+</svg>
+<div class="hero-caption"><strong id="heroName">Ikser</strong><small id="heroClass">Guerreiro · Nível 1</small></div>
+</section>
+<aside class="panel creator">
+<h1 class="panel-title">Criação de Personagem</h1>
+<div class="creator-scroll">
+<div class="identity">
+<div class="portrait"><svg viewBox="0 0 180 220" role="img" aria-label="Retrato estilizado de Ikser"><defs><linearGradient id="facebg" x2="0" y2="1"><stop stop-color="#66523b"/><stop offset="1" stop-color="#171312"/></linearGradient><linearGradient id="pface" x2="1" y2="1"><stop stop-color="#d6aa80"/><stop offset="1" stop-color="#593b2e"/></linearGradient></defs><rect width="180" height="220" fill="url(#facebg)"/><path d="M20 220Q30 145 62 132h55q34 15 45 88" fill="#171a1d" stroke="#9b805b" stroke-width="3"/><path d="M48 82Q48 25 90 25Q137 25 137 86L126 142Q108 169 82 158Q52 145 48 82Z" fill="url(#pface)" stroke="#32251e" stroke-width="4"/><path d="M45 83Q30 28 82 12Q130 0 143 58L136 84Q117 51 92 54Q70 70 48 99Z" fill="#aaa9a1" stroke="#4c4943" stroke-width="5"/><path d="M54 42q15-28 35-14m-2 9q26-27 44-5m-20 13q22-15 35 6" fill="none" stroke="#e2dfd5" stroke-width="7" stroke-linecap="round"/><path d="M56 94q14-8 27 0m21 0q14-8 27-1" fill="none" stroke="#2c211b" stroke-width="5"/><ellipse cx="72" cy="98" rx="4" ry="3" fill="#d0a66b"/><ellipse cx="116" cy="98" rx="4" ry="3" fill="#d0a66b"/><path d="M92 100l-6 20 12 2" fill="none" stroke="#573b2e" stroke-width="4"/><path d="M56 124Q88 157 132 119Q130 166 91 175Q59 161 56 124Z" fill="#4b3a32"/><path d="M65 136q26 15 56-2" stroke="#d0c3b2" stroke-width="4" fill="none"/></svg></div>
+<div class="fields">
+<div class="field"><label for="name">Nome do Personagem *</label><div class="name-row"><input id="name" maxlength="24" placeholder="Digite seu nome" autocomplete="off" required pattern="[\\p{L}\\p{N}]+"><button class="dice" id="randomName" title="Sugerir um nome" aria-label="Sugerir um nome">⚄</button></div><div class="helper">Obrigatório · somente letras e números.</div></div><div class="field"><label for="surname">Sobrenome (opcional)</label><input id="surname" maxlength="24" placeholder="Digite seu sobrenome" autocomplete="off" pattern="[\\p{L}\\p{N}]+"><div class="helper">Somente letras e números. Será exibido junto ao nome.</div></div>
+<div class="field"><label for="race">Raça</label><select id="race"><option>Humano</option><option>Não selecionada — catálogo pendente</option></select><div class="helper">Opção visual provisória; sem bônus aplicado.</div></div>
+<div class="field"><label for="origin">Origem</label><select id="origin"><option>Soldado</option><option>Não selecionada — catálogo pendente</option></select><div class="helper">Opção visual provisória; sem efeitos aplicados.</div></div>
+</div>
+</div>
+<div class="section"><div class="section-head"><span class="section-label">Aparência · Rosto</span></div><div class="appearance-grid" id="faces"></div></div>
+<div class="section"><div class="section-head"><span class="section-label">Cabelo</span><span class="helper" id="hairValue">Grisalho volumoso</span></div><div class="appearance-grid" id="hairStyles"></div></div>
+<div class="section"><div class="section-head"><span class="section-label">Barba</span><span class="helper" id="beardValue">Densa e alinhada</span></div><div class="appearance-grid" id="beardStyles"></div></div>
+<div class="section"><div class="lower-grid">
+<div><span class="section-label">Cor da Pele</span><div class="palette-row" id="skinColors"></div></div>
+<div><span class="section-label">Olhos</span><div class="palette-row" id="eyeColors"></div></div>
+</div></div>
+<div class="note">As variações visuais desta demonstração não alteram atributos. Catálogos e regras completas serão conectados após conferência dos documentos oficiais.</div>
+</div>
+</aside>
+<footer class="bottom"><button class="nav-btn" id="back">‹ &nbsp; Voltar</button><button class="nav-btn primary" id="next">Próximo &nbsp; ›</button></footer>
+<div class="toast" id="toast" hidden role="status"></div>
+</div>
+<script>
+const classes=[
+['fighter','⚔','Guerreiro','d10 · combate e armas'],['wizard','✧','Mago','d6 · magia arcana'],['cleric','✥','Clérigo','d8 · fé e proteção'],['rogue','⌁','Ladino','d8 · perícia e astúcia'],['barbarian','ᛉ','Bárbaro','d12 · fúria'],['warlock','☽','Bruxo','d8 · pacto'],['druid','❧','Druida','d8 · natureza'],['paladin','♜','Paladino','d10 · juramento'],['ranger','➶','Patrulheiro','d10 · exploração'],['monk','☯','Monge','d8 · disciplina'],['bard','♫','Bardo','d8 · inspiração'],['sorcerer','✺','Feiticeiro','d6 · magia inata']
+];
+const state={name:'',surname:'',classId:'fighter',face:0,hair:0,beard:0,skin:0,eyes:0};
+const $=id=>document.getElementById(id);
+function toast(message){const t=$('toast');t.textContent=message;t.hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.hidden=true,3300)}
+function renderClasses(){const host=$('classList');host.innerHTML='';classes.forEach(([id,icon,label,desc])=>{const b=document.createElement('button');b.className='class-option';b.type='button';b.setAttribute('aria-pressed',String(state.classId===id));const ic=document.createElement('span');ic.className='class-icon';ic.textContent=icon;const wrap=document.createElement('span');wrap.className='class-name';wrap.textContent=label;b.append(ic,wrap);b.title=desc;b.addEventListener('click',()=>{state.classId=id;renderClasses();updateHero()});host.appendChild(b)})}
+function thumb(index,kind){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 70 70');svg.innerHTML='<defs><linearGradient id="f'+kind+index+'" x2="1" y2="1"><stop stop-color="#b79a73"/><stop offset="1" stop-color="#3a2921"/></linearGradient></defs><rect width="70" height="70" fill="#201b17"/><path d="M8 70Q12 42 35 40Q58 42 62 70" fill="#27292a"/><path d="M17 29Q16 5 36 6Q56 7 54 31L49 49Q35 61 22 47Z" fill="url(#f'+kind+index+')" stroke="#17110e" stroke-width="2"/><path d="M15 27Q9 4 34 2Q58 0 57 27L50 22Q38 12 20 32Z" fill="'+(kind==='hair'&&index===0?'#b9b7ae':kind==='hair'?'#655143':kind==='beard'?'#aaa69c':'#9e9484')+'"/><path d="M20 38Q35 56 51 36Q52 57 36 61Q19 55 20 38" fill="'+(kind==='beard'?'#77716a':'#3c3029')+'"/></svg>';return svg}
+function renderThumbs(hostId,kind,count){const host=$(hostId);host.innerHTML='';for(let i=0;i<count;i++){const b=document.createElement('button');b.type='button';b.className='face';b.setAttribute('aria-pressed',String(state[kind]===i));b.setAttribute('aria-label',(kind==='face'?'Rosto ':kind==='hair'?'Cabelo ': 'Barba ')+(i+1));b.appendChild(thumb(i,kind));b.addEventListener('click',()=>{state[kind]=i;renderThumbs(hostId,kind,count);if(kind==='hair')$('hairValue').textContent=['Grisalho volumoso e cacheado','Castanho ondulado','Grisalho curto e penteado','Grisalho prateado','Grisalho com entradas'][i];if(kind==='beard')$('beardValue').textContent=['Densa e alinhada','Curta e aparada','Cheia e longa','Barba curta escura'][i]});host.appendChild(b)}}
+function palette(hostId,colors,key){const host=$(hostId);host.innerHTML='';colors.forEach((color,i)=>{const b=document.createElement('button');b.type='button';b.className='swatch';b.style.background=color;b.setAttribute('aria-label',key+' '+(i+1));b.setAttribute('aria-pressed',String(state[key]===i));b.addEventListener('click',()=>{state[key]=i;palette(hostId,colors,key)});host.appendChild(b)})}
+function composedName(){return [state.name,state.surname].filter(Boolean).join(' ')}\nfunction updateHero(){const c=classes.find(x=>x[0]===state.classId);$('heroName').textContent=composedName()||'Seu personagem';$('heroClass').textContent=c[2]+' · Nível 1'}\nfunction cleanNameInput(input){const start=input.selectionStart;const before=input.value;const cleaned=before.normalize('NFC').replace(/[^\\p{L}\\p{N}]/gu,'').slice(0,24);if(cleaned!==before){input.value=cleaned;try{input.setSelectionRange(Math.min(start,cleaned.length),Math.min(start,cleaned.length))}catch(e){}}return cleaned}\nfunction validNamePart(value){return value.length>0&&/^[\\p{L}\\p{N}]+$/u.test(value)}
+$('name').addEventListener('input',()=>{state.name=cleanNameInput($('name'));updateHero()});\n$('surname').addEventListener('input',()=>{state.surname=cleanNameInput($('surname'));updateHero()});
+$('randomName').addEventListener('click',()=>{const names=['Aldren','Baldur','Darian','Edrik','Garran','Kaelen','Theron','Valric'];const pool=names.filter(n=>n!==state.name);state.name=pool[Math.floor(Math.random()*pool.length)];$('name').value=state.name;updateHero()});
+$('back').addEventListener('click',()=>toast('Você já está na primeira etapa da criação.'));
+$('next').addEventListener('click',()=>{state.name=cleanNameInput($('name'));state.surname=cleanNameInput($('surname'));if(!validNamePart(state.name)){toast('Informe um nome com pelo menos uma letra ou número.');$('name').focus();return}if(state.surname&&!validNamePart(state.surname)){toast('O sobrenome deve conter somente letras e números.');$('surname').focus();return}const c=classes.find(x=>x[0]===state.classId);toast(composedName()+' · '+c[2]+'. Prévia concluída — nenhum personagem foi salvo ou criado.')});
+renderClasses();renderThumbs('faces','face',5);renderThumbs('hairStyles','hair',5);renderThumbs('beardStyles','beard',4);
+palette('skinColors',['#f1c69c','#d7a47d','#b87d5c','#87553f','#57372e','#35231e'],'skin');
+palette('eyeColors',['#bd8950','#8b633b','#82905b','#687f99','#8d8e8b'],'eyes');updateHero();
+</script>
+</body></html>
