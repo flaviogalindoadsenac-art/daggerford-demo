@@ -33,3 +33,22 @@ A demo mantém a composição isométrica sombria já existente como estudo visu
 - A publicação via GitHub Pages só deve ser considerada disponível após uma execução de deploy bem-sucedida e confirmação da URL pública.
 
 Esta demonstração contém somente arquivos próprios do protótipo; não expõe o código-fonte privado do jogo.
+
+
+## Criação de personagem — build de trabalho 0.3
+
+A tela de criação agora apresenta as doze classes do catálogo de Daggerford: Bárbaro, Bardo, Clérigo, Druida, Guerreiro, Monge, Paladino, Patrulheiro, Ladino, Feiticeiro, Bruxo e Mago.
+
+A seleção mostra o dado de vida, resistências, proficiências de armadura e armas, característica inicial e guilda de referência de cada classe. O jogador escolhe a quantidade exigida de perícias entre as opções permitidas para aquela classe. O dado de vida máximo é exibido como PV base de nível 1; Constituição e distribuição completa de atributos ainda precisam ser definidos na etapa seguinte da criação.
+
+A guilda exibida é apenas a instituição associada à classe: a filiação formal continua condicionada ao nível 5 ou superior e ao rito correspondente, conforme as regras documentadas no repositório principal.
+
+## Estado e limites desta build
+
+- A criação agora utiliza as doze classes reais do catálogo de Daggerford, em vez de estilos genéricos de treinamento.
+- A seleção de perícias respeita as listas e quantidades do catálogo de classes.
+- A ficha da demonstração ainda não é uma ficha completa: raça, origem, distribuição de atributos, equipamento inicial, magias preparadas/conhecidas e progressão completa ainda precisam de etapas próprias.
+- O tutorial de combate continua sendo uma simulação local separada; ainda não está conectado ao CombatEngine Godot nem aplica todas as características de classe. Não considerar o sistema de combate definitivo.
+- A demo não salva a ficha e não substitui os módulos oficiais.
+- Arte da praça ainda é estudo vetorial provisório, não o acabamento 2.5D/pictórico final.
+- Nenhum teste em navegador/Android foi executado nesta alteração; requer validação funcional antes de integrar à versão principal.
