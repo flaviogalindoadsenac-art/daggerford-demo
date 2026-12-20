@@ -52,3 +52,25 @@ A guilda exibida é apenas a instituição associada à classe: a filiação for
 - A demo não salva a ficha e não substitui os módulos oficiais.
 - Arte da praça ainda é estudo vetorial provisório, não o acabamento 2.5D/pictórico final.
 - Nenhum teste em navegador/Android foi executado nesta alteração; requer validação funcional antes de integrar à versão principal.
+
+
+## Demo 0.4 — mapa de Daggerford com os 11 edifícios oficiais
+
+A praça agora expõe os onze edifícios cadastrados em `godot/scripts/npc/daggerford_location_catalog.gd` do repositório principal, além da Praça do Pé de Jambo:
+- Estalagem;
+- Casa de Faelen e Phaedra;
+- Padaria;
+- Forja do Ferreiro;
+- Santuário;
+- Posto da Guarda;
+- Loja de Artigos Gerais;
+- Peixaria;
+- Ervanário;
+- Carpintaria;
+- Estábulo.
+
+Os destinos aparecem em um diretório interativo no HUD e como marcadores clicáveis na cena. Selecionar um destino move o personagem até o ponto de aproximação e apresenta uma descrição contextual. O contador acompanha a exploração dos onze edifícios e da praça.
+
+**Limite visual desta atualização:** os onze locais estão mapeados e interativos na demo, mas nem todos possuem fachada individual ou interior renderizado. A arquitetura detalhada ainda precisa ser produzida para os edifícios que hoje aparecem apenas como pontos de interesse; não confundir o mapa lógico oficial com arte final pronta. O mapa principal Godot já registra onze edifícios, enquanto esta demo de navegador é uma representação resumida.
+
+A seleção das doze classes e a tela de criação permanecem na mesma branch. O combate ainda é uma simulação local, sem integração com o CombatEngine Godot. Não houve teste real em navegador/Android nem publicação Pages confirmada nesta alteração.
