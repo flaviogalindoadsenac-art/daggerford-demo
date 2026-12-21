@@ -1,76 +1,30 @@
-# Crônicas de Daggerford — Demo jogável
+# Crônicas de Daggerford — demonstração pública
 
-Protótipo independente para navegador, responsivo para desktop e Android, sem dependências externas ou serviços pagos.
+Esta é uma demonstração independente para navegador. O repositório público contém somente os arquivos necessários à demonstração; o código-fonte principal do jogo permanece no repositório privado.
 
-## Fluxo jogável atual — build 0.2
+## Direção visual aprovada
 
-1. Criação de personagem: nome, estilo de treinamento (lâmina, arco ou foco) e traço visual (manto, couro ou armadura). As opções são experimentais e não fixam a classe oficial do RPG.
-2. Chegada à Praça do Pé de Jambo, com deslocamento por toque/clique e pontos de interesse.
-3. Tutorial de combate por turnos contra um sentinela de treino: atacar, defender ou usar uma poção.
-4. Desfecho de vitória ou derrota conforme as ações escolhidas.
-5. Conversas na cidade com Ilyria Ilarion e moradores, com textos diferentes conforme o resultado. A cidade mantém sua rotina; a vitória não é obrigatória para continuar.
-6. Exploração dos pontos conhecidos: Estalagem, Peixaria e Praça do Pé de Jambo.
+A primeira referência do projeto define a composição-base (classes à esquerda, personagem em corpo inteiro ao centro, fortaleza ao fundo e painel ornamentado à direita). A segunda referência define o refinamento de aparência. As duas são complementares e estão versionadas em `assets/art/`.
 
-## Abrir localmente
+A cena usa arte pictórica original do protagonista e da fortaleza, produzida a partir exclusivamente dessas referências. A apresentação é horizontal; em dispositivos na vertical, a tela solicita rotação.
 
-Abra `index.html` em um navegador moderno. Não requer instalação, login ou conexão com serviços externos.
+## Fluxo disponível
 
-## Controles
+1. Tela inicial com o título **Crônicas de Daggerford** e botão **START**.
+2. Carregamento rúnico de 30 segundos.
+3. Música procedural sintetizada no navegador, iniciada após interação do usuário.
+4. Criação de personagem com doze classes, oito etapas, nome inicialmente vazio, primeiro nome obrigatório e sobrenome opcional.
+5. Exibição de dados de classe e seleção da quantidade de perícias indicada para cada classe.
 
-- Desktop: mouse e teclado para interagir com a interface.
-- Android: toque nos botões e pontos de interesse; a interface se adapta a telas estreitas.
+## Regras e limites
 
-## Direção visual
+- A classe é escolhida no nível 1; guilda é instituição separada, com elegibilidade no nível 5 (6.500 XP) após rito.
+- A fórmula de PV iniciais é máximo do dado de vida + modificador de Constituição (mínimo 1), mas a ficha completa ainda não é calculada porque o fluxo de atributos não está integrado.
+- Humano e Soldado são as únicas opções provisórias nesta prévia. Não são inventadas regras para outras raças ou origens.
+- A ilustração central pictórica é o ativo principal. Parte dos controles cosméticos ainda está ligada ao SVG auxiliar oculto e, portanto, não altera de forma completa a arte pictórica. Isso permanece registrado como VIS-005.
+- A demonstração não cria, envia ou salva fichas no servidor; não está integrada ao multiplayer, combate definitivo ou persistência.
+- A validação automatizada verifica estrutura, sintaxe e ativos. A validação visual em aparelhos Android físicos ainda depende de teste no dispositivo.
 
-A demo mantém a composição isométrica sombria já existente como estudo visual. O alvo final continua sendo fantasia sombria 2.5D, com materiais mais ricos, iluminação dramática, arquitetura medieval detalhada e acabamento compatível com as referências estéticas aprovadas: Diablo II: Resurrected e Baldur's Gate 3. A arte vetorial atual ainda é provisória e não deve ser confundida com a qualidade final. Pixel arts anteriores permanecem preservadas como troféus, quadros e miniaturas colecionáveis.
+## Desenvolvimento
 
-## Limitações explícitas
-
-- Combate é uma simulação didática local, não usa ainda o CombatEngine/Godot.
-- Personagem não é persistido e as escolhas não definem a classe oficial.
-- Não há pathfinding, colisão real, animações de personagem final, inventário funcional, multiplayer ou salvamento.
-- Diálogos de vitória/derrota são ramificações demonstrativas; não alteram o cânone dos personagens ou da família da Estalagem.
-- A publicação via GitHub Pages só deve ser considerada disponível após uma execução de deploy bem-sucedida e confirmação da URL pública.
-
-Esta demonstração contém somente arquivos próprios do protótipo; não expõe o código-fonte privado do jogo.
-
-
-## Criação de personagem — build de trabalho 0.3
-
-A tela de criação agora apresenta as doze classes do catálogo de Daggerford: Bárbaro, Bardo, Clérigo, Druida, Guerreiro, Monge, Paladino, Patrulheiro, Ladino, Feiticeiro, Bruxo e Mago.
-
-A seleção mostra o dado de vida, resistências, proficiências de armadura e armas, característica inicial e guilda de referência de cada classe. O jogador escolhe a quantidade exigida de perícias entre as opções permitidas para aquela classe. O dado de vida máximo é exibido como PV base de nível 1; Constituição e distribuição completa de atributos ainda precisam ser definidos na etapa seguinte da criação.
-
-A guilda exibida é apenas a instituição associada à classe: a filiação formal continua condicionada ao nível 5 ou superior e ao rito correspondente, conforme as regras documentadas no repositório principal.
-
-## Estado e limites desta build
-
-- A criação agora utiliza as doze classes reais do catálogo de Daggerford, em vez de estilos genéricos de treinamento.
-- A seleção de perícias respeita as listas e quantidades do catálogo de classes.
-- A ficha da demonstração ainda não é uma ficha completa: raça, origem, distribuição de atributos, equipamento inicial, magias preparadas/conhecidas e progressão completa ainda precisam de etapas próprias.
-- O tutorial de combate continua sendo uma simulação local separada; ainda não está conectado ao CombatEngine Godot nem aplica todas as características de classe. Não considerar o sistema de combate definitivo.
-- A demo não salva a ficha e não substitui os módulos oficiais.
-- Arte da praça ainda é estudo vetorial provisório, não o acabamento 2.5D/pictórico final.
-- Nenhum teste em navegador/Android foi executado nesta alteração; requer validação funcional antes de integrar à versão principal.
-
-
-## Demo 0.4 — mapa de Daggerford com os 11 edifícios oficiais
-
-A praça agora expõe os onze edifícios cadastrados em `godot/scripts/npc/daggerford_location_catalog.gd` do repositório principal, além da Praça do Pé de Jambo:
-- Estalagem;
-- Casa de Faelen e Phaedra;
-- Padaria;
-- Forja do Ferreiro;
-- Santuário;
-- Posto da Guarda;
-- Loja de Artigos Gerais;
-- Peixaria;
-- Ervanário;
-- Carpintaria;
-- Estábulo.
-
-Os destinos aparecem em um diretório interativo no HUD e como marcadores clicáveis na cena. Selecionar um destino move o personagem até o ponto de aproximação e apresenta uma descrição contextual. O contador acompanha a exploração dos onze edifícios e da praça.
-
-**Limite visual desta atualização:** os onze locais estão mapeados e interativos na demo, mas nem todos possuem fachada individual ou interior renderizado. A arquitetura detalhada ainda precisa ser produzida para os edifícios que hoje aparecem apenas como pontos de interesse; não confundir o mapa lógico oficial com arte final pronta. O mapa principal Godot já registra onze edifícios, enquanto esta demo de navegador é uma representação resumida.
-
-A seleção das doze classes e a tela de criação permanecem na mesma branch. O combate ainda é uma simulação local, sem integração com o CombatEngine Godot. Não houve teste real em navegador/Android nem publicação Pages confirmada nesta alteração.
+Branch de trabalho: `feature/mobile-landscape-controls-redesign`. Consulte o [caderno de bugs e notas de correção](docs/validation/bug-notebook-and-patch-notes.md) para limitações e evidências.
