@@ -120,3 +120,10 @@ PR: #2 (em correção; publicação condicionada à verificação automatizada e
 - **Não integrado ao site:** a entrega do vídeo foi gerada e está disponível na biblioteca do projeto Magnific, mas o link de download temporário não pôde ser recuperado pelo ambiente de integração para versionamento no GitHub. Não inserir URL privada/temporária no site.
 - **Próximo passo da abertura:** importar o MP4 ao repositório e configurar loop silencioso, poster e fallback estático assim que o arquivo puder ser transferido; preservar o carregamento de 30 segundos sem alteração.
 - **Pendente funcional do criador:** a arte de corpo inteiro permanece a variante masculina de guerreiro. Retrato e controles laterais foram sincronizados, mas variações pictóricas completas para sexo/apresentação e doze classes exigem novos ativos de corpo inteiro. Não declarar o criador totalmente integrado até isso ser resolvido.
+
+
+#### Evidência CI — 2026-12-21
+- Workflow `Validate browser demo` executado no commit da branch: run [50796031738](https://github.com/flaviogalindoadsenac-art/daggerford-demo/actions/runs/50796031738).
+- Job `static-validation`: **success**; checkout e etapa de validação concluídos.
+- O teste verificou manifesto paisagem, solicitação de bloqueio horizontal, aviso/ação na tela inicial, controles do retrato, nome vazio, doze classes, oito etapas, fundo pictórico, ativos e sintaxe JavaScript.
+- Esta evidência não representa teste visual em navegador ou aparelho Android.
