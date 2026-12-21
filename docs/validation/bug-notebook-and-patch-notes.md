@@ -111,3 +111,12 @@ PR: #2 (em correção; publicação condicionada à verificação automatizada e
 - **Não executado:** teste visual em navegador real e Android; bloqueio de orientação depende de suporte do navegador/instalação PWA.
 - **Pendente:** cena animada do rio e da cidade. M03/M09 definem a praça, edifícios, portão e topologia, mas não definem curso/posição do rio nem uma composição visual de margem; não inventar geografia. A animação cinematográfica do fundo fica adiada até existir a referência/topologia aprovada.
 - **Pendente:** VIS-005/VIS-007 — variantes pictóricas do corpo inteiro e sincronização total dos cosméticos/classes dependem de novos ativos artísticos; preservar a arte-base aprovada.
+
+
+### 2026-12-21 — Revisão dos presets e cena de abertura
+- Revisados os cinco presets de rosto, cabelo, barba, marcas e equipamento. Corrigida a condição de seleção dos arrays: os nomes internos recebidos eram singulares, mas a função comparava plurais; agora cada miniatura usa sua variação real.
+- A prévia lateral passou a apresentar marcas cosméticas e sinais de idade, além de pele, olhos, cabelo, barba e paleta de equipamento.
+- Produzido um estudo de movimento de 5 s / 16:9 / 720p para a abertura: Daggerford fortificada junto ao rio, ponte de pedra, névoa fluvial, árvore central e luzes quentes. Inspecionados quatro quadros; arquitetura estável e movimento sutil de água/névoa. Custo: 0 créditos, uso de 1 das 2 gerações de vídeo gratuitas disponíveis.
+- **Não integrado ao site:** a entrega do vídeo foi gerada e está disponível na biblioteca do projeto Magnific, mas o link de download temporário não pôde ser recuperado pelo ambiente de integração para versionamento no GitHub. Não inserir URL privada/temporária no site.
+- **Próximo passo da abertura:** importar o MP4 ao repositório e configurar loop silencioso, poster e fallback estático assim que o arquivo puder ser transferido; preservar o carregamento de 30 segundos sem alteração.
+- **Pendente funcional do criador:** a arte de corpo inteiro permanece a variante masculina de guerreiro. Retrato e controles laterais foram sincronizados, mas variações pictóricas completas para sexo/apresentação e doze classes exigem novos ativos de corpo inteiro. Não declarar o criador totalmente integrado até isso ser resolvido.
