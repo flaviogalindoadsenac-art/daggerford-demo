@@ -25,6 +25,12 @@ jobs:
           const html = fs.readFileSync('character-creator.html', 'utf8');
           const manifest = JSON.parse(fs.readFileSync('manifest.webmanifest', 'utf8'));
           assert.strictEqual(manifest.orientation, 'landscape', 'PWA must prefer landscape orientation');
+          assert(entry.includes("screen.orientation.lock('landscape')"), 'START must request landscape lock');
+          assert(html.includes('id="rotateNow"'), 'creator must offer landscape retry');
+          assert(!html.includes('min-height:420px'), 'small landscape viewports must not be clipped');
+          for (const id of ['portraitHead','portraitHair','portraitBeard','portraitEyeL','portraitEyeR','portraitMarks','portraitAge','portraitBody']) assert(html.includes('id="'+id+'"'), 'missing portrait control target: '+id);
+          assert(html.includes("key==='face'?face[i]:face[0]"), 'face presets must use distinct shapes');
+          assert(html.includes("key==='hair'?hair[i]:hair[0]"), 'hair presets must use distinct shapes');
           assert.match(entry, /screen\.orientation\.lock\('landscape'\)/, 'START must request landscape lock');
           assert.match(entry, /character-creator\.html/, 'entry flow must reach character creator');
           assert.match(html, /id="heroArt"[^>]+src="assets\/art\/hero-warrior\.png"/, 'pictorial hero must be present');
