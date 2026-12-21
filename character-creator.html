@@ -2,162 +2,159 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0c0e">
-<title>Crônicas de Daggerford — Forja do Herói</title>
+<meta name="theme-color" content="#090a0c"><title>Crônicas de Daggerford — Forja do Herói</title>
 <style>
-:root{color-scheme:dark;--gold:#d4ad68;--gold2:#8d6738;--ink:#0b0c0e;--paper:#e9dfcc;--muted:#aaa08e;--edge:#685237}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090b0d;color:var(--paper);font-family:Georgia,'Times New Roman',serif}
-body{background:radial-gradient(ellipse at 48% 45%,#41434a 0,#1b1d22 44%,#090b0d 100%)}
-.rotate-message{display:none}
-button,input,select{font:inherit}button{color:inherit}
-.frame{height:100dvh;min-height:430px;display:grid;grid-template-columns:clamp(180px,18vw,270px) minmax(250px,1fr) clamp(340px,35vw,530px);grid-template-rows:1fr 64px;gap:0;position:relative;isolation:isolate}
-.scene{grid-column:1/4;grid-row:1/3;position:relative;z-index:-1;overflow:hidden;background:linear-gradient(180deg,#7f8b9a 0%,#b5b6b1 24%,#555b5c 48%,#171a1c 100%)}
-.scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090a0cd9 0%,transparent 24%,transparent 65%,#08090bdc 100%),linear-gradient(0deg,#08090bf2 0%,transparent 28%,transparent 75%,#0b0c0e55 100%);pointer-events:none}
-.scene svg{width:100%;height:100%;display:block}
-.brand{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:4;text-align:center;white-space:nowrap;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#e3c78e;text-shadow:0 2px 7px #000}
-.panel{position:relative;z-index:2;align-self:stretch;margin:14px 0 10px;background:linear-gradient(145deg,#171513f5,#08090bf7 72%);border:1px solid #a17a47;border-radius:7px;box-shadow:0 8px 32px #000b,inset 0 0 0 1px #4b3928,inset 0 0 22px #000;min-height:0;overflow:hidden}
-.panel:before{content:"";position:absolute;inset:4px;border:1px solid #55422d;pointer-events:none}
-.classes{grid-column:1;grid-row:1;padding:20px 12px 14px;margin-left:12px;margin-right:5px;display:flex;flex-direction:column}
-.panel-title{text-align:center;font-size:clamp(18px,1.5vw,24px);font-weight:normal;color:#ead6ad;margin:0 0 13px;text-shadow:0 2px 4px #000}
-.class-list{display:flex;flex-direction:column;gap:5px;overflow-y:auto;min-height:0;padding:2px 2px 6px;scrollbar-width:thin;scrollbar-color:#725632 #171513}
-.class-option{display:flex;align-items:center;gap:9px;min-height:42px;padding:6px 9px;border:1px solid #4b4031;border-radius:5px;background:linear-gradient(90deg,#26221d,#111214);color:#d8c9ad;text-align:left;cursor:pointer;transition:.15s;box-shadow:inset 0 1px #ffffff0a}
-.class-option:hover{border-color:#9a794b;background:#30271c}.class-option[aria-pressed=true]{border-color:#f0bd62;color:#fff1d4;background:linear-gradient(90deg,#795024,#302016 80%);box-shadow:0 0 12px #e39c3e88,inset 0 0 0 1px #ffd78b66}
-.class-icon{width:28px;height:28px;flex:0 0 28px;display:grid;place-items:center;border:1px solid #80623c;border-radius:50%;color:#d8b77d;font-size:17px}
-.class-name{font-size:clamp(13px,1.15vw,17px)}
-.hero-stage{grid-column:2;grid-row:1;position:relative;display:flex;align-items:end;justify-content:center;min-width:0;overflow:hidden}
-.hero-stage:before{content:"";position:absolute;inset:auto 6% 0;width:88%;height:18%;background:radial-gradient(ellipse,#090909b8,transparent 70%)}
-.hero-caption{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:2;text-align:center;white-space:nowrap;text-shadow:0 2px 8px #000}
-.hero-caption strong{display:block;font-size:clamp(20px,2vw,30px);font-weight:normal;color:#f0dfbd}.hero-caption small{font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#e2bd7b}
-.hero-svg{height:92%;max-height:780px;width:auto;max-width:100%;filter:drop-shadow(0 12px 20px #000a);position:relative;z-index:1}
-.creator{grid-column:3;grid-row:1;padding:16px clamp(12px,1.8vw,25px) 12px;margin-right:12px;margin-left:5px;display:flex;flex-direction:column}
-.creator .panel-title{font-size:clamp(18px,1.6vw,25px);margin:0 0 10px}
-.creator-scroll{overflow-y:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#725632 #171513;padding:2px 3px 10px}
-.identity{display:grid;grid-template-columns:38% 1fr;gap:12px;margin-bottom:10px}
-.portrait{border:1px solid #a78350;background:linear-gradient(145deg,#29231b,#08090b);padding:4px;min-height:150px;box-shadow:inset 0 0 12px #000}
-.portrait svg{width:100%;height:100%;min-height:150px;display:block}
-.fields{display:flex;flex-direction:column;gap:8px}
-.field label,.section-label{display:block;color:#e0c99e;font-size:clamp(12px,1vw,15px);margin:0 0 4px}
-.field input,.field select{width:100%;height:35px;padding:5px 9px;border:1px solid #82633f;border-radius:4px;background:#090a0c;color:#f0e5d3;outline:none}
-.field input:focus,.field select:focus{border-color:#e9bd71;box-shadow:0 0 0 2px #d49c4933}
-.name-row{display:flex;gap:5px}.name-row input{min-width:0;flex:1}.dice{width:36px;flex:0 0 36px;border:1px solid #967348;background:#211a13;border-radius:5px;color:#edce91;cursor:pointer;font-size:19px}
-.helper{font:10px/1.35 Arial,sans-serif;color:#9b9282;margin-top:3px}
-.section{border-top:1px solid #5d492f;padding-top:8px;margin-top:7px}
-.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
-.section-head .section-label{margin:0}
-.appearance-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
-.face{height:65px;border:1px solid #62513a;border-radius:4px;background:linear-gradient(145deg,#34302b,#0d0e10);cursor:pointer;position:relative;overflow:hidden;padding:0}
-.face svg{width:100%;height:100%;display:block}.face[aria-pressed=true]{border:2px solid #edb75f;box-shadow:0 0 12px #d88b36aa}
-.face[aria-pressed=true]:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 10px #f4c87866;pointer-events:none}
-.palette-row{display:flex;gap:5px;flex-wrap:wrap}
-.swatch{width:27px;height:27px;border-radius:4px;border:1px solid #7d756a;cursor:pointer;position:relative}
-.swatch[aria-pressed=true]{outline:2px solid #e6b760;outline-offset:2px}
-.lower-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.note{margin-top:8px;padding:7px 9px;border-left:2px solid #a47b43;background:#17130f;color:#b9ad99;font:10px/1.35 Arial,sans-serif}
-.bottom{grid-column:1/4;grid-row:2;display:flex;align-items:center;justify-content:space-between;padding:0 20px 10px;z-index:5;pointer-events:none}
-.nav-btn{pointer-events:auto;min-width:150px;padding:10px 17px;border:1px solid #a17a47;border-radius:5px;background:linear-gradient(180deg,#292019,#090a0c);box-shadow:0 4px 12px #000b,inset 0 0 0 1px #4a3825;color:#e9d6b2;cursor:pointer;font-size:17px}
-.nav-btn.primary{min-width:210px;background:linear-gradient(180deg,#39495a,#101a28);border-color:#d3a65e;box-shadow:0 0 12px #000,inset 0 0 0 1px #81633b;color:#fff0d0}
-.nav-btn:disabled{opacity:.4;cursor:not-allowed}
-.toast{position:absolute;z-index:10;left:50%;bottom:78px;transform:translateX(-50%);padding:10px 16px;background:#11100ef2;border:1px solid #a17a47;border-radius:5px;color:#f0dfbd;box-shadow:0 8px 24px #000b;max-width:min(90vw,520px);text-align:center;font-size:13px}
-@media(max-width:900px) and (orientation:landscape){.frame{grid-template-columns:155px minmax(170px,1fr) 310px;grid-template-rows:1fr 54px}.classes{margin:8px 3px 6px 7px;padding:12px 7px}.class-option{min-height:34px;padding:4px 5px;gap:6px}.class-icon{width:23px;height:23px;flex-basis:23px;font-size:14px}.creator{margin:8px 7px 6px 3px;padding:10px}.creator .panel-title{font-size:18px;margin-bottom:5px}.identity{grid-template-columns:34% 1fr;gap:7px}.portrait,.portrait svg{min-height:118px}.field label,.section-label{font-size:12px}.field input,.field select{height:29px;font-size:12px}.face{height:48px}.swatch{width:21px;height:21px}.hero-svg{height:85%}.nav-btn{min-width:120px;padding:7px 12px;font-size:14px}.nav-btn.primary{min-width:170px}}
-@media(orientation:portrait){.frame{display:block;height:100dvh;overflow:auto}.scene{position:fixed;inset:0}.brand{top:12px}.rotate-message{position:fixed;z-index:20;inset:0;display:grid;place-items:center;background:#08090cf2;text-align:center;padding:32px;font-size:19px;color:#f0dfbd}.rotate-message span{display:block;font:12px Arial,sans-serif;color:#aaa08e;margin-top:12px}.panel,.hero-stage,.bottom{display:none}}
-@media(max-height:520px) and (orientation:landscape){.hero-svg{height:82%}.creator{padding-top:7px}.creator .panel-title{font-size:16px}.identity{margin-bottom:4px}.portrait,.portrait svg{min-height:96px}.face{height:41px}.section{padding-top:5px;margin-top:4px}.bottom{padding-bottom:5px}}
+:root{--gold:#d7b477;--gold2:#8d6337;--ink:#090a0d;--paper:#eee1c8;--muted:#a99b83;--edge:#5b472e}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--ink);color:var(--paper);font-family:Georgia,'Times New Roman',serif}button,input,select{font:inherit}button{color:inherit}
+.app{height:100dvh;min-height:420px;display:grid;grid-template-columns:minmax(185px,18.5vw) minmax(270px,1fr) minmax(390px,34vw);grid-template-rows:minmax(0,1fr) 58px;position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 34%,#72777b 0,#34383b 31%,#111417 67%,#08090b 100%)}
+.scene{position:absolute;inset:0;z-index:-2;overflow:hidden;background:linear-gradient(90deg,#08090be8 0%,transparent 22%,transparent 68%,#08090bf0 100%),linear-gradient(0deg,#08090bf9 0%,transparent 35%,#08090b22 100%),url('assets/art/fortress-courtyard.jpg') center center / cover no-repeat;}
+.scene:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#08090be8 0%,transparent 22%,transparent 68%,#08090bf0 100%),linear-gradient(0deg,#08090bf9 0%,transparent 35%,#08090b22 100%);z-index:2}
+.scene svg{display:none}
+.panel{position:relative;z-index:3;margin:12px 5px 7px;background:linear-gradient(145deg,#201d1af7,#090a0cf7 74%);border:1px solid #ad8750;box-shadow:0 12px 30px #000c,inset 0 0 0 1px #4c3927,inset 0 0 24px #000;min-height:0;overflow:hidden}
+.panel:after{content:"";position:absolute;inset:4px;border:1px solid #54432f;pointer-events:none}
+.classes{grid-column:1;grid-row:1;margin-left:12px;padding:20px 11px 10px;display:flex;flex-direction:column}
+h1,h2,h3,p{margin-top:0}.panel-title{text-align:center;font-weight:normal;color:#f0d9ad;font-size:clamp(19px,1.6vw,25px);margin:0 0 12px;text-shadow:0 2px 5px #000}
+.class-list{display:flex;flex-direction:column;gap:5px;overflow:auto;min-height:0;padding:2px 3px 8px;scrollbar-color:#765832 #171513;scrollbar-width:thin}
+.class-option{min-height:42px;display:flex;align-items:center;gap:9px;padding:5px 8px;border:1px solid #514332;background:linear-gradient(90deg,#29231d,#101113);text-align:left;cursor:pointer;color:#ded0b5}
+.class-option[aria-pressed=true]{border-color:#f0bd69;background:linear-gradient(90deg,#82572b,#302017);box-shadow:0 0 14px #e4a14c99,inset 0 0 0 1px #f6d28d55;color:#fff0d1}
+.class-icon{width:29px;height:29px;flex:0 0 29px;display:grid;place-items:center;border:1px solid #9c7847;border-radius:50%;color:#e8c98e;font-size:18px}
+.class-name{font-size:clamp(13px,1.08vw,17px)}
+.hero{grid-column:2;grid-row:1;position:relative;display:flex;align-items:end;justify-content:center;min-width:0;overflow:hidden}
+.hero:after{content:"";position:absolute;z-index:0;bottom:1%;left:8%;width:84%;height:18%;background:radial-gradient(ellipse,#000d,transparent 70%)}
+.hero-art{position:relative;z-index:1;height:91%;max-height:810px;max-width:100%;width:auto;filter:drop-shadow(0 14px 24px #000d);transform-origin:bottom center;transition:transform .25s ease}
+.hero-caption{position:absolute;z-index:2;bottom:12px;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap;text-shadow:0 2px 8px #000}
+.hero-caption strong{display:block;font-size:clamp(18px,2vw,29px);font-weight:normal;color:#f3e1bd}.hero-caption small{font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#e3bd7c}
+.creator{grid-column:3;grid-row:1;margin-right:12px;padding:12px 14px 8px;display:flex;flex-direction:column}
+.creator .panel-title{margin-bottom:8px}
+.steps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;margin-bottom:8px}
+.step{height:48px;padding:4px 1px;border:1px solid #473a2b;background:linear-gradient(#1a1a1b,#0c0d0f);color:#b9ad98;font-size:9px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.step .glyph{font-size:17px;color:#bca174}.step[aria-selected=true]{border-color:#dfb56e;color:#f8dfaa;background:linear-gradient(#4b3823,#15100c);box-shadow:0 0 12px #c58d4655,inset 0 -2px #d7ac65}
+.scroll{overflow:auto;min-height:0;padding:3px 4px 14px;scrollbar-width:thin;scrollbar-color:#765832 #171513}
+.identity{display:grid;grid-template-columns:31% 1fr;gap:10px;margin-bottom:8px}
+.portrait{min-height:168px;border:1px solid #b08a53;padding:3px;background:linear-gradient(145deg,#42372b,#101113);box-shadow:inset 0 0 15px #000}
+.portrait svg{display:block;width:100%;height:100%;min-height:160px}
+.fields{display:flex;flex-direction:column;gap:7px}
+.field label,.label{display:block;color:#e5cea3;font-size:13px;margin-bottom:4px}
+.field input,.field select{width:100%;height:34px;padding:5px 8px;border:1px solid #856640;background:#090a0c;color:#f1e5d1;outline:none}
+.field input:focus,.field select:focus{border-color:#efc47c;box-shadow:0 0 0 2px #d49c4933}
+.help{font:10px/1.45 Arial,sans-serif;color:#a79b87;margin:5px 0 0}
+.section{border-top:1px solid #5c482f;padding-top:9px;margin-top:9px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+.section-head .label{margin:0}
+.grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.preset{height:60px;border:1px solid #66533b;background:linear-gradient(145deg,#39332d,#0d0e10);padding:0;cursor:pointer;overflow:hidden}
+.preset svg{width:100%;height:100%;display:block}
+.preset[aria-pressed=true]{border:2px solid #efbd69;box-shadow:0 0 12px #d88b36aa}
+.swatches{display:flex;gap:7px;flex-wrap:wrap}
+.swatch{width:25px;height:25px;border:1px solid #807568;border-radius:2px;cursor:pointer}
+.swatch[aria-pressed=true]{outline:2px solid #e8b75f;outline-offset:2px}
+.range-row{display:grid;grid-template-columns:100px 1fr 28px;align-items:center;gap:7px;margin:10px 0;color:#d0c2a8;font-size:12px}
+input[type=range]{width:100%;accent-color:#c89a57}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.fact{padding:8px;border:1px solid #4c3d2b;background:#121211;font:11px/1.4 Arial,sans-serif;color:#c9bda7}
+.fact b{display:block;color:#e5c68e;font:12px Georgia,serif;margin-bottom:3px}
+.skill-list{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.skill{display:flex;align-items:center;gap:6px;padding:7px;border:1px solid #514330;background:#151311;font:11px Arial,sans-serif;color:#ded1ba}
+.skill input{accent-color:#d0a15e}
+.note{padding:8px;border-left:2px solid #aa8048;background:#17130f;color:#bdb09a;font:10px/1.45 Arial,sans-serif;margin-top:9px}
+.bottom{grid-column:1/4;grid-row:2;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:0 20px 7px;pointer-events:none}
+.nav{pointer-events:auto;min-width:150px;padding:10px 18px;border:1px solid #a17a47;background:linear-gradient(#30251b,#090a0c);box-shadow:0 4px 12px #000b,inset 0 0 0 1px #4a3825;color:#ead7b5;cursor:pointer;font-size:17px}
+.nav.primary{min-width:205px;background:linear-gradient(#39495a,#101a28);border-color:#d3a65e;color:#fff0d0}
+.toast{position:fixed;z-index:20;left:50%;bottom:70px;transform:translateX(-50%);padding:10px 16px;background:#11100ef5;border:1px solid #a17a47;color:#f0dfbd;box-shadow:0 8px 24px #000b;max-width:90vw;text-align:center;font-size:13px}
+@media(max-width:1050px) and (orientation:landscape){.app{grid-template-columns:145px minmax(160px,1fr) 335px;grid-template-rows:1fr 48px}.classes{margin:7px 3px 4px 7px;padding:12px 7px}.class-option{min-height:34px;padding:3px;gap:5px}.class-icon{width:23px;height:23px;flex-basis:23px}.creator{margin:7px 7px 4px 3px;padding:7px}.creator .panel-title{font-size:17px;margin-bottom:5px}.step{height:39px;font-size:8px}.step .glyph{font-size:14px}.identity{grid-template-columns:29% 1fr;gap:6px}.portrait,.portrait svg{min-height:105px}.field input,.field select{height:27px;font-size:11px}.preset{height:43px}.swatch{width:19px;height:19px}.nav{min-width:110px;padding:7px 10px;font-size:14px}.nav.primary{min-width:155px}.hero-art{height:83%}}
+@media(orientation:portrait){.app{display:block;height:100dvh}.rotate{position:fixed;inset:0;z-index:50;display:grid;place-content:center;text-align:center;background:#090a0cf7;padding:30px;font-size:20px}.rotate small{display:block;margin-top:12px;font:12px Arial;color:#b7aa94}.panel,.hero,.bottom{display:none}}
+@media(orientation:landscape){.rotate{display:none}}
 </style>
 </head>
 <body>
-<div class="rotate-message">Vire seu dispositivo para jogar em paisagem.<span>Daggerford foi concebida para exploração horizontal.</span></div>
-<div class="frame">
+<div class="rotate">Gire o dispositivo para a paisagem.<small>A criação de Daggerford foi concebida para uma visão horizontal.</small></div>
+<div class="app">
 <div class="scene" aria-hidden="true">
-<svg viewBox="0 0 1200 850" preserveAspectRatio="xMidYMid slice">
-<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#8e9aa9"/><stop offset=".55" stop-color="#c1b7a5"/><stop offset="1" stop-color="#4a4a46"/></linearGradient><linearGradient id="stone" x2="0" y2="1"><stop stop-color="#77736a"/><stop offset="1" stop-color="#25282a"/></linearGradient><linearGradient id="flag" x2="1" y2="1"><stop stop-color="#642b2d"/><stop offset="1" stop-color="#170f13"/></linearGradient><filter id="mist"><feGaussianBlur stdDeviation="20"/></filter></defs>
-<rect width="1200" height="850" fill="url(#sky)"/><path d="M0 300 Q160 170 330 290 T650 250 T1200 260 V550 H0Z" fill="#626968" opacity=".55"/><g fill="#333b3b" opacity=".55"><path d="M0 430L150 300 270 420 400 275 560 430 720 300 900 420 1080 285 1200 390V650H0Z"/><path d="M0 500L160 380 290 500 470 360 610 520 800 380 960 510 1120 390 1200 440V700H0Z" fill="#4a4d49"/></g>
-<g fill="#d1c5ae" opacity=".65" filter="url(#mist)"><ellipse cx="250" cy="300" rx="190" ry="35"/><ellipse cx="890" cy="270" rx="230" ry="42"/></g>
-<g fill="#3a3733" stroke="#262728" stroke-width="8"><path d="M710 430V170H755V120H770V170H805V430Z"/><path d="M760 430V80H795V42H812V80H840V430Z"/><path d="M840 430V200H880V150H896V200H930V430Z"/><path d="M690 220H950V255H690Z"/></g>
-<g fill="#858078"><path d="M760 180h22v35h-22zM812 110h20v42h-20zM875 225h20v32h-20z"/></g>
-<g stroke="#272323" stroke-width="8"><path d="M100 230V620M1080 190V620"/></g><path d="M100 250Q185 265 240 240L225 455Q170 510 115 455Z" fill="url(#flag)" stroke="#b18a54" stroke-width="4"/><path d="M1080 210Q1010 240 955 215L970 450Q1025 495 1070 450Z" fill="url(#flag)" stroke="#b18a54" stroke-width="4"/>
-<g fill="#c6a46a" opacity=".8"><path d="M170 300l20 40 35 8-35 15-20 40-18-40-35-15 35-8z"/><path d="M1015 300l20 40 35 8-35 15-20 40-18-40-35-15 35-8z"/></g>
-<path d="M0 610Q260 555 450 625T850 610T1200 600V850H0Z" fill="url(#stone)"/><path d="M0 720Q280 655 520 730T1000 700T1200 730V850H0Z" fill="#242628"/><g stroke="#a69a83" stroke-width="4" opacity=".32" fill="none"><path d="M0 690Q300 640 600 710T1200 690M0 770Q300 730 600 780T1200 760M180 620l-40 230M390 610l-20 240M900 620l20 230"/></g>
-<g fill="#d9a35b" opacity=".6"><circle cx="90" cy="560" r="3"/><circle cx="275" cy="520" r="2"/><circle cx="1000" cy="560" r="3"/><circle cx="1110" cy="480" r="2"/></g>
-</svg>
-</div>
-<div class="brand">Crônicas de Daggerford · Forja do Herói</div>
+<svg viewBox="0 0 1500 900" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#aeb9c0"/><stop offset=".48" stop-color="#69737b"/><stop offset="1" stop-color="#242a2d"/></linearGradient><linearGradient id="stone" x2="0" y2="1"><stop stop-color="#777a78"/><stop offset="1" stop-color="#272b2d"/></linearGradient><radialGradient id="fire"><stop stop-color="#ffd78a"/><stop offset=".4" stop-color="#d46a24"/><stop offset="1" stop-color="#6b2b17" stop-opacity="0"/></radialGradient></defs>
+<rect width="1500" height="900" fill="url(#sky)"/><path d="M0 470L170 340 320 440 470 270 620 440 800 300 970 450 1150 300 1320 420 1500 320V900H0Z" fill="#343b3d" opacity=".65"/>
+<g fill="url(#stone)" stroke="#242729" stroke-width="12"><path d="M560 650V285H655V195H715V285H790V650Z"/><path d="M730 650V170H850V62H910V170H1000V650Z"/><path d="M930 650V310H1020V220H1075V310H1150V650Z"/><path d="M440 650V390H520V325H570V390H630V650Z"/></g>
+<g fill="#d0c6ae" opacity=".55"><path d="M590 350h28v64h-28zM675 350h28v64h-28zM780 230h30v70h-30zM870 230h30v70h-30zM960 380h30v64h-30zM1040 380h30v64h-30z"/></g>
+<g stroke="#171719" stroke-width="10"><path d="M185 165V720M1320 145V730"/></g><path d="M185 190Q265 220 350 190L335 500Q265 550 200 500Z" fill="#4c2026" stroke="#a98553" stroke-width="6"/><path d="M1320 175Q1245 205 1160 175L1175 490Q1245 545 1305 490Z" fill="#4c2026" stroke="#a98553" stroke-width="6"/><g fill="#c5a16a"><path d="M265 280l20 44 46 12-46 16-20 44-20-44-46-16 46-12z"/><path d="M1240 275l20 44 46 12-46 16-20 44-20-44-46-16 46-12z"/></g>
+<path d="M0 690Q330 610 650 700T1500 675V900H0Z" fill="#171a1b"/><g fill="#252525"><path d="M0 760h1500v140H0z"/></g>
+<g><ellipse cx="120" cy="700" rx="85" ry="65" fill="url(#fire)"/><path d="M90 740q-20-75 25-120 0 45 25 56 10-45 30-60 25 70-10 124Z" fill="#d87932"/><ellipse cx="1380" cy="690" rx="75" ry="60" fill="url(#fire)"/></g>
+</svg></div>
 <aside class="panel classes"><h1 class="panel-title">Classes</h1><div class="class-list" id="classList"></div></aside>
-<section class="hero-stage" aria-label="Prévia do guerreiro">
-<svg class="hero-svg" viewBox="0 0 420 760" role="img" aria-label="Silhueta ilustrativa de Ikser com armadura de guerreiro">
-<defs><linearGradient id="cape" x2="1" y2="1"><stop stop-color="#5a2529"/><stop offset=".6" stop-color="#21171b"/><stop offset="1" stop-color="#090b0e"/></linearGradient><linearGradient id="armor" x2="1" y2="1"><stop stop-color="#c0ad8b"/><stop offset=".25" stop-color="#61594e"/><stop offset=".55" stop-color="#272a2a"/><stop offset="1" stop-color="#9b8665"/></linearGradient><linearGradient id="skin" x2="1" y2="1"><stop stop-color="#d5a77f"/><stop offset=".5" stop-color="#93664b"/><stop offset="1" stop-color="#4b3027"/></linearGradient><linearGradient id="steel" x2="0" y2="1"><stop stop-color="#e2d4b6"/><stop offset=".4" stop-color="#68665f"/><stop offset="1" stop-color="#262a2c"/></linearGradient></defs>
-<ellipse cx="212" cy="720" rx="145" ry="24" fill="#050607" opacity=".8"/>
-<path d="M120 230Q68 285 88 475L55 660Q130 694 202 654L230 360Q260 515 305 672Q365 688 390 655L330 420Q358 280 270 220Z" fill="url(#cape)" stroke="#8a6946" stroke-width="5"/>
-<path d="M148 226Q210 196 278 235L314 405 284 555 140 550 105 390Z" fill="url(#armor)" stroke="#c0a476" stroke-width="7"/>
-<path d="M155 240L205 268 250 238 286 325 238 370 166 355 122 315Z" fill="#4c2025" stroke="#c3a16e" stroke-width="5"/>
-<path d="M175 290L210 315 246 290 260 470 215 525 164 470Z" fill="#252729" stroke="#8f7856" stroke-width="5"/>
-<path d="M190 315l20 20 20-20-8 80h-24Z" fill="#a58a60"/>
-<path d="M140 235Q96 230 82 300L58 440Q76 470 112 450L155 325Z" fill="url(#armor)" stroke="#a98d61" stroke-width="7"/>
-<path d="M270 238Q320 220 340 300L366 420Q347 455 312 441L276 330Z" fill="url(#armor)" stroke="#a98d61" stroke-width="7"/>
-<path d="M65 430L105 438 122 555 95 625 57 610 43 525Z" fill="url(#steel)" stroke="#a68a61" stroke-width="5"/>
-<path d="M310 430L362 420 389 535 365 620 325 610 300 520Z" fill="url(#steel)" stroke="#a68a61" stroke-width="5"/>
-<path d="M145 530L282 530 305 660 260 690 205 680 154 698 120 670Z" fill="url(#armor)" stroke="#b59a6b" stroke-width="6"/>
-<path d="M145 650L205 652 198 735 116 744 91 724Z" fill="#25282a" stroke="#8e7856" stroke-width="6"/>
-<path d="M230 650L290 645 345 724 326 745 240 736Z" fill="#24272a" stroke="#8e7856" stroke-width="6"/>
-<path d="M142 555H283M142 575H286" stroke="#d1b37d" stroke-width="8"/><path d="M185 554l25 25 25-25" fill="none" stroke="#e1c48c" stroke-width="4"/>
-<path d="M165 105Q158 55 205 48Q260 40 276 94L264 170Q245 208 205 202Q165 194 157 152Z" fill="url(#skin)" stroke="#352a24" stroke-width="6"/>
-<path d="M156 105Q145 60 187 37Q238 13 274 65L277 112Q248 79 218 82Q188 100 160 135Z" fill="#b9b7ae" stroke="#4d4a43" stroke-width="7"/>
-<path d="M168 65q15-35 35-20m-6 16q30-30 51-4m-28 11q30-19 48 7" fill="none" stroke="#e0ddd2" stroke-width="9" stroke-linecap="round"/>
-<path d="M169 125Q185 115 199 124M226 123Q245 111 259 120" stroke="#2c211c" stroke-width="6" fill="none"/><ellipse cx="188" cy="128" rx="5" ry="4" fill="#c59a60"/><ellipse cx="244" cy="126" rx="5" ry="4" fill="#c59a60"/>
-<path d="M211 128l-8 31 16 3" fill="none" stroke="#573a2d" stroke-width="5"/>
-<path d="M174 154Q206 184 250 151Q248 202 212 208Q178 198 174 154Z" fill="#554239"/><path d="M181 163Q209 180 244 160" stroke="#d1c4b1" stroke-width="5" fill="none"/>
+<main class="hero" aria-label="Prévia do personagem">
+<img id="heroArt" class="hero-art" src="assets/art/hero-warrior.png" alt="Guerreiro humano em armadura medieval sombria, ilustração de corpo inteiro" loading="eager"><svg id="heroStateSvg" style="display:none" hidden class="hero-art" viewBox="0 0 460 800" role="img" aria-label="Prévia do personagem em armadura">
+<defs><linearGradient id="armor" x2="1" y2="1"><stop stop-color="#e0d0aa"/><stop offset=".28" stop-color="#817d73"/><stop offset=".62" stop-color="#34383a"/><stop offset="1" stop-color="#b69a6a"/></linearGradient><linearGradient id="skin" x2="1" y2="1"><stop stop-color="#d7aa80"/><stop offset="1" stop-color="#503326"/></linearGradient><linearGradient id="cloth" x2="1" y2="1"><stop stop-color="#7a3334"/><stop offset="1" stop-color="#1b1116"/></linearGradient><linearGradient id="blade" x2="1" y2="0"><stop stop-color="#282c2f"/><stop offset=".5" stop-color="#ddd9ce"/><stop offset="1" stop-color="#4d5050"/></linearGradient></defs>
+<ellipse cx="230" cy="774" rx="165" ry="22" fill="#000" opacity=".8"/>
+<path id="cape" d="M125 230Q65 300 90 475L48 700Q120 745 205 690L235 355Q285 540 330 700Q395 725 420 675L350 410Q365 275 285 220Z" fill="url(#cloth)" stroke="#a18152" stroke-width="5"/>
+<path d="M145 238Q92 225 78 302L48 455Q66 485 115 458L164 320Z" fill="url(#armor)" stroke="#b59a6b" stroke-width="8"/><path d="M275 238Q330 220 350 302L380 450Q360 482 315 456L268 320Z" fill="url(#armor)" stroke="#b59a6b" stroke-width="8"/>
+<path id="bodyArmor" d="M145 220Q220 188 295 225L328 415 296 575 145 568 110 405Z" fill="url(#armor)" stroke="#d1b37d" stroke-width="8"/>
+<path d="M160 245L215 272 275 240 302 330 255 382 170 365 132 315Z" fill="#4b2227" stroke="#c0a16e" stroke-width="5"/><path d="M182 285L220 315 260 285 275 485 225 545 172 485Z" fill="#27292b" stroke="#9c8159" stroke-width="5"/>
+<path d="M88 445L126 450 142 590 110 655 72 638 58 535ZM318 445L370 435 402 550 375 650 330 635 305 525Z" fill="#77756e" stroke="#b39a6b" stroke-width="6"/>
+<path d="M148 555L295 555 315 690 268 720 220 708 160 728 126 690Z" fill="url(#armor)" stroke="#b59a6b" stroke-width="7"/><path d="M148 675L207 675 202 775 112 785 82 756ZM245 675L305 670 365 758 345 785 255 777Z" fill="#25282a" stroke="#9a805a" stroke-width="7"/>
+<path d="M145 575H300M148 600H300" stroke="#d6b77e" stroke-width="8"/><path d="M192 360l28 24 30-24M220 384v120" stroke="#c9aa73" stroke-width="5" fill="none"/>
+<path id="head" d="M165 105Q158 55 205 48Q260 40 276 94L264 170Q245 208 205 202Q165 194 157 152Z" fill="url(#skin)" stroke="#352a24" stroke-width="6"/>
+<path id="hair" d="M156 105Q145 60 187 37Q238 13 274 65L277 112Q248 79 218 82Q188 100 160 135Z" fill="#b9b7ae" stroke="#4d4a43" stroke-width="7"/>
+<path d="M165 70q15-35 35-20m-6 16q30-30 51-4m-28 11q30-19 48 7" fill="none" stroke="#e0ddd2" stroke-width="9" stroke-linecap="round"/>
+<path d="M168 125Q185 115 199 124M226 123Q245 111 259 120" stroke="#2c211c" stroke-width="6" fill="none"/><ellipse id="eyeL" cx="188" cy="128" rx="5" ry="4" fill="#c59a60"/><ellipse id="eyeR" cx="244" cy="126" rx="5" ry="4" fill="#c59a60"/>
+<path d="M211 128l-8 31 16 3" fill="none" stroke="#573a2d" stroke-width="5"/><path id="beard" d="M174 154Q206 184 250 151Q248 202 212 208Q178 198 174 154Z" fill="#554239"/>
+<path id="marks" d="" fill="none" stroke="#e0bd7d" stroke-width="4" opacity="0"/>
 <path d="M165 202Q207 225 264 201L283 246 151 251Z" fill="#272729" stroke="#b59b6c" stroke-width="6"/>
-<path d="M92 275l47-43 36 27-39 63-54-9ZM275 258l40-27 34 48-42 48-45-33Z" fill="url(#steel)" stroke="#c0a475" stroke-width="6"/>
-<path d="M108 288l30-27m153 3l28 30" stroke="#e1cfaa" stroke-width="5"/>
-<path d="M50 450L17 660" stroke="#4a4a49" stroke-width="12"/><path d="M15 658L4 698 28 704 44 665Z" fill="#b7b4a9"/><path d="M15 658L4 698" stroke="#e6dfd0" stroke-width="5"/>
-<path d="M120 370l-25 160m190-150l25 160" stroke="#d2b47e" stroke-width="3" opacity=".7"/>
-</svg>
-<div class="hero-caption"><strong id="heroName">Ikser</strong><small id="heroClass">Guerreiro · Nível 1</small></div>
-</section>
-<aside class="panel creator">
-<h1 class="panel-title">Criação de Personagem</h1>
-<div class="creator-scroll">
-<div class="identity">
-<div class="portrait"><svg viewBox="0 0 180 220" role="img" aria-label="Retrato estilizado de Ikser"><defs><linearGradient id="facebg" x2="0" y2="1"><stop stop-color="#66523b"/><stop offset="1" stop-color="#171312"/></linearGradient><linearGradient id="pface" x2="1" y2="1"><stop stop-color="#d6aa80"/><stop offset="1" stop-color="#593b2e"/></linearGradient></defs><rect width="180" height="220" fill="url(#facebg)"/><path d="M20 220Q30 145 62 132h55q34 15 45 88" fill="#171a1d" stroke="#9b805b" stroke-width="3"/><path d="M48 82Q48 25 90 25Q137 25 137 86L126 142Q108 169 82 158Q52 145 48 82Z" fill="url(#pface)" stroke="#32251e" stroke-width="4"/><path d="M45 83Q30 28 82 12Q130 0 143 58L136 84Q117 51 92 54Q70 70 48 99Z" fill="#aaa9a1" stroke="#4c4943" stroke-width="5"/><path d="M54 42q15-28 35-14m-2 9q26-27 44-5m-20 13q22-15 35 6" fill="none" stroke="#e2dfd5" stroke-width="7" stroke-linecap="round"/><path d="M56 94q14-8 27 0m21 0q14-8 27-1" fill="none" stroke="#2c211b" stroke-width="5"/><ellipse cx="72" cy="98" rx="4" ry="3" fill="#d0a66b"/><ellipse cx="116" cy="98" rx="4" ry="3" fill="#d0a66b"/><path d="M92 100l-6 20 12 2" fill="none" stroke="#573b2e" stroke-width="4"/><path d="M56 124Q88 157 132 119Q130 166 91 175Q59 161 56 124Z" fill="#4b3a32"/><path d="M65 136q26 15 56-2" stroke="#d0c3b2" stroke-width="4" fill="none"/></svg></div>
-<div class="fields">
-<div class="field"><label for="name">Nome do Personagem *</label><div class="name-row"><input id="name" maxlength="24" placeholder="Digite seu nome" autocomplete="off" required pattern="[\p{L}\p{N}]+"><button class="dice" id="randomName" title="Sugerir um nome" aria-label="Sugerir um nome">⚄</button></div><div class="helper">Obrigatório · somente letras e números.</div></div><div class="field"><label for="surname">Sobrenome (opcional)</label><input id="surname" maxlength="24" placeholder="Digite seu sobrenome" autocomplete="off" pattern="[\p{L}\p{N}]+"><div class="helper">Somente letras e números. Será exibido junto ao nome.</div></div>
-<div class="field"><label for="race">Raça</label><select id="race"><option>Humano</option><option>Não selecionada — catálogo pendente</option></select><div class="helper">Opção visual provisória; sem bônus aplicado.</div></div>
-<div class="field"><label for="origin">Origem</label><select id="origin"><option>Soldado</option><option>Não selecionada — catálogo pendente</option></select><div class="helper">Opção visual provisória; sem efeitos aplicados.</div></div>
-</div>
-</div>
-<div class="section"><div class="section-head"><span class="section-label">Aparência · Rosto</span></div><div class="appearance-grid" id="faces"></div></div>
-<div class="section"><div class="section-head"><span class="section-label">Cabelo</span><span class="helper" id="hairValue">Grisalho volumoso</span></div><div class="appearance-grid" id="hairStyles"></div></div>
-<div class="section"><div class="section-head"><span class="section-label">Barba</span><span class="helper" id="beardValue">Densa e alinhada</span></div><div class="appearance-grid" id="beardStyles"></div></div>
-<div class="section"><div class="lower-grid">
-<div><span class="section-label">Cor da Pele</span><div class="palette-row" id="skinColors"></div></div>
-<div><span class="section-label">Olhos</span><div class="palette-row" id="eyeColors"></div></div>
-</div></div>
-<div class="note">As variações visuais desta demonstração não alteram atributos. Catálogos e regras completas serão conectados após conferência dos documentos oficiais.</div>
-</div>
-</aside>
-<footer class="bottom"><button class="nav-btn" id="back">‹ &nbsp; Voltar</button><button class="nav-btn primary" id="next">Próximo &nbsp; ›</button></footer>
-<div class="toast" id="toast" hidden role="status"></div>
+<path d="M55 470L15 690" stroke="#333638" stroke-width="15"/><path d="M15 686L2 735 28 742 48 694Z" fill="url(#blade)"/>
+</svg><div class="hero-caption"><strong id="heroName">Seu personagem</strong><small id="heroClass">Guerreiro · Nível 1</small></div>
+</main>
+<aside class="panel creator"><h1 class="panel-title">Criação de Personagem</h1>
+<nav class="steps" id="steps" aria-label="Etapas"><button class="step" data-step="identity" aria-selected="true"><span class="glyph">✥</span>Identidade</button><button class="step" data-step="body"><span class="glyph">♙</span>Corpo</button><button class="step" data-step="face"><span class="glyph">◉</span>Rosto</button><button class="step" data-step="hair"><span class="glyph">♧</span>Cabelo</button><button class="step" data-step="marks"><span class="glyph">✧</span>Marcas</button><button class="step" data-step="gear"><span class="glyph">⚔</span>Equip.</button><button class="step" data-step="class"><span class="glyph">♜</span>Classe</button><button class="step" data-step="summary"><span class="glyph">☷</span>Resumo</button></nav>
+<div class="scroll" id="panelContent">
+<section data-panel="identity"><div class="identity"><div class="portrait"><svg viewBox="0 0 180 220" aria-label="Retrato do personagem"><rect width="180" height="220" fill="#30261e"/><path d="M18 220Q24 135 90 130Q155 138 164 220" fill="#26282a"/><path id="portraitHead" d="M44 85Q45 20 92 24Q145 26 139 94L128 150Q92 183 55 145Z" fill="#a87555" stroke="#211913" stroke-width="5"/><path id="portraitHair" d="M39 85Q27 20 87 12Q151 8 147 78L130 68Q92 40 50 98Z" fill="#b9b7ae"/><path id="portraitBeard" d="M53 123Q90 155 132 120Q133 174 92 183Q55 169 53 123Z" fill="#61564e"/></svg></div><div class="fields"><div class="field"><label for="name">Nome do personagem *</label><input id="name" maxlength="24" autocomplete="off" placeholder="Digite seu nome"><div class="help">Obrigatório · letras e números, sem espaços.</div></div><div class="field"><label for="surname">Sobrenome (opcional)</label><input id="surname" maxlength="24" autocomplete="off" placeholder="Sobrenome"></div><div class="field"><label for="race">Raça</label><select id="race"><option value="human">Humano</option></select></div><div class="field"><label for="presentation">Sexo / apresentação</label><select id="presentation"><option value="masculina">Masculina</option><option value="feminina">Feminina</option></select></div><div class="field"><label for="origin">Origem</label><select id="origin"><option value="soldier">Soldado</option></select></div></div></div><div class="note">O nome começa vazio. As opções de raça e origem exibidas são as disponíveis nesta prévia; não são apresentados bônus raciais ou de origem sem catálogo mecânico confirmado.</div></section>
+<section data-panel="body" hidden><div class="section"><div class="label">Constituição corporal</div><div class="range-row"><label for="build">Estrutura</label><input id="build" type="range" min="0" max="4" value="2"><output id="buildOut">2</output></div><div class="range-row"><label for="muscle">Musculatura</label><input id="muscle" type="range" min="0" max="4" value="2"><output id="muscleOut">2</output></div><div class="range-row"><label for="height">Altura visual</label><input id="height" type="range" min="0" max="4" value="2"><output id="heightOut">2</output></div><div class="range-row"><label for="age">Idade visual</label><input id="age" type="range" min="0" max="4" value="2"><output id="ageOut">2</output></div><p class="help">Aparência corporal não altera Força, Constituição, deslocamento ou outros atributos de jogo.</p></div></section>
+<section data-panel="face" hidden><div class="section"><div class="label">Formato facial</div><div class="grid5" id="faces"></div></div><div class="section"><div class="label">Tom de pele</div><div class="swatches" id="skins"></div></div><div class="section"><div class="label">Cor dos olhos</div><div class="swatches" id="eyes"></div></div></section>
+<section data-panel="hair" hidden><div class="section"><div class="label">Estilo de cabelo</div><div class="grid5" id="hairs"></div></div><div class="section"><div class="label">Cor do cabelo</div><div class="swatches" id="hairColors"></div></div><div class="section"><div class="label">Barba</div><div class="grid5" id="beards"></div><p class="help">As opções acompanham a apresentação e a lore da raça selecionada.</p></div></section>
+<section data-panel="marks" hidden><div class="section"><div class="label">Marcas, cicatrizes e tatuagens</div><div class="grid5" id="markGrid"></div><p class="help">Marcas cosméticas não concedem bônus nem penalidades.</p></div></section>
+<section data-panel="gear" hidden><div class="section"><div class="label">Aparência do equipamento</div><div class="grid5" id="gearGrid"></div><p class="help">A prévia visual não substitui a escolha de equipamento inicial nem concede proficiências.</p></div></section>
+<section data-panel="class" hidden><div class="section"><div class="label">Classe e regras iniciais</div><div class="cards" id="classFacts"></div></div><div class="section"><div class="label">Escolha de perícias</div><div class="skill-list" id="skills"></div><p class="help" id="skillCount"></p></div><div class="note">A classe é escolhida no nível 1. A guilda é distinta da classe e só pode ser obtida a partir do nível 5 (6.500 XP), após rito.</div></section>
+<section data-panel="summary" hidden><div class="section"><div class="label">Resumo da criação</div><div class="cards" id="summaryFacts"></div></div><div class="note">Esta prévia ainda não cria nem salva uma ficha no servidor. A autoridade de validação e persistência permanece nos sistemas do jogo.</div></section>
+</div></aside>
+<footer class="bottom"><button class="nav" id="back">‹ &nbsp; Voltar</button><button class="nav primary" id="next">Próximo &nbsp; ›</button></footer><div id="toast" class="toast" hidden role="status"></div>
 </div>
 <script>
-const classes=[
-['fighter','⚔','Guerreiro','d10 · combate e armas'],['wizard','✧','Mago','d6 · magia arcana'],['cleric','✥','Clérigo','d8 · fé e proteção'],['rogue','⌁','Ladino','d8 · perícia e astúcia'],['barbarian','ᛉ','Bárbaro','d12 · fúria'],['warlock','☽','Bruxo','d8 · pacto'],['druid','❧','Druida','d8 · natureza'],['paladin','♜','Paladino','d10 · juramento'],['ranger','➶','Patrulheiro','d10 · exploração'],['monk','☯','Monge','d8 · disciplina'],['bard','♫','Bardo','d8 · inspiração'],['sorcerer','✺','Feiticeiro','d6 · magia inata']
-];
-const state={name:'',surname:'',classId:'fighter',face:0,hair:0,beard:0,skin:0,eyes:0};
-const $=id=>document.getElementById(id);
-function toast(message){const t=$('toast');t.textContent=message;t.hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.hidden=true,3300)}
-function renderClasses(){const host=$('classList');host.innerHTML='';classes.forEach(([id,icon,label,desc])=>{const b=document.createElement('button');b.className='class-option';b.type='button';b.setAttribute('aria-pressed',String(state.classId===id));const ic=document.createElement('span');ic.className='class-icon';ic.textContent=icon;const wrap=document.createElement('span');wrap.className='class-name';wrap.textContent=label;b.append(ic,wrap);b.title=desc;b.addEventListener('click',()=>{state.classId=id;renderClasses();updateHero()});host.appendChild(b)})}
-function thumb(index,kind){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 70 70');svg.innerHTML='<defs><linearGradient id="f'+kind+index+'" x2="1" y2="1"><stop stop-color="#b79a73"/><stop offset="1" stop-color="#3a2921"/></linearGradient></defs><rect width="70" height="70" fill="#201b17"/><path d="M8 70Q12 42 35 40Q58 42 62 70" fill="#27292a"/><path d="M17 29Q16 5 36 6Q56 7 54 31L49 49Q35 61 22 47Z" fill="url(#f'+kind+index+')" stroke="#17110e" stroke-width="2"/><path d="M15 27Q9 4 34 2Q58 0 57 27L50 22Q38 12 20 32Z" fill="'+(kind==='hair'&&index===0?'#b9b7ae':kind==='hair'?'#655143':kind==='beard'?'#aaa69c':'#9e9484')+'"/><path d="M20 38Q35 56 51 36Q52 57 36 61Q19 55 20 38" fill="'+(kind==='beard'?'#77716a':'#3c3029')+'"/></svg>';return svg}
-function renderThumbs(hostId,kind,count){const host=$(hostId);host.innerHTML='';for(let i=0;i<count;i++){const b=document.createElement('button');b.type='button';b.className='face';b.setAttribute('aria-pressed',String(state[kind]===i));b.setAttribute('aria-label',(kind==='face'?'Rosto ':kind==='hair'?'Cabelo ': 'Barba ')+(i+1));b.appendChild(thumb(i,kind));b.addEventListener('click',()=>{state[kind]=i;renderThumbs(hostId,kind,count);if(kind==='hair')$('hairValue').textContent=['Grisalho volumoso e cacheado','Castanho ondulado','Grisalho curto e penteado','Grisalho prateado','Grisalho com entradas'][i];if(kind==='beard')$('beardValue').textContent=['Densa e alinhada','Curta e aparada','Cheia e longa','Barba curta escura'][i]});host.appendChild(b)}}
-function palette(hostId,colors,key){const host=$(hostId);host.innerHTML='';colors.forEach((color,i)=>{const b=document.createElement('button');b.type='button';b.className='swatch';b.style.background=color;b.setAttribute('aria-label',key+' '+(i+1));b.setAttribute('aria-pressed',String(state[key]===i));b.addEventListener('click',()=>{state[key]=i;palette(hostId,colors,key)});host.appendChild(b)})}
-function composedName(){return [state.name,state.surname].filter(Boolean).join(' ')}
-function updateHero(){const c=classes.find(x=>x[0]===state.classId);$('heroName').textContent=composedName()||'Seu personagem';$('heroClass').textContent=c[2]+' · Nível 1'}
-function cleanNameInput(input){const start=input.selectionStart;const before=input.value;const cleaned=before.normalize('NFC').replace(/[^\p{L}\p{N}]/gu,'').slice(0,24);if(cleaned!==before){input.value=cleaned;try{input.setSelectionRange(Math.min(start,cleaned.length),Math.min(start,cleaned.length))}catch(e){}}return cleaned}
-function validNamePart(value){return value.length>0&&/^[\p{L}\p{N}]+$/u.test(value)}
-$('name').addEventListener('input',()=>{state.name=cleanNameInput($('name'));updateHero()});
-$('surname').addEventListener('input',()=>{state.surname=cleanNameInput($('surname'));updateHero()});
-$('randomName').addEventListener('click',()=>{const names=['Aldren','Baldur','Darian','Edrik','Garran','Kaelen','Theron','Valric'];const pool=names.filter(n=>n!==state.name);state.name=pool[Math.floor(Math.random()*pool.length)];$('name').value=state.name;updateHero()});
-$('back').addEventListener('click',()=>toast('Você já está na primeira etapa da criação.'));
-$('next').addEventListener('click',()=>{state.name=cleanNameInput($('name'));state.surname=cleanNameInput($('surname'));if(!validNamePart(state.name)){toast('Informe um nome com pelo menos uma letra ou número.');$('name').focus();return}if(state.surname&&!validNamePart(state.surname)){toast('O sobrenome deve conter somente letras e números.');$('surname').focus();return}const c=classes.find(x=>x[0]===state.classId);toast(composedName()+' · '+c[2]+'. Prévia concluída — nenhum personagem foi salvo ou criado.')});
-renderClasses();renderThumbs('faces','face',5);renderThumbs('hairStyles','hair',5);renderThumbs('beardStyles','beard',4);
-palette('skinColors',['#f1c69c','#d7a47d','#b87d5c','#87553f','#57372e','#35231e'],'skin');
-palette('eyeColors',['#bd8950','#8b633b','#82905b','#687f99','#8d8e8b'],'eyes');updateHero();
+const CLASSES=[
+['barbarian','ᛉ','Bárbaro',12,2,['animal_handling','athletics','intimidation','nature','perception','survival'],['strength','constitution'],'Armaduras leves, médias e escudos','Armas simples e marciais','Fúria das Terras Brutas'],
+['bard','♫','Bardo',8,3,['acrobatics','animal_handling','arcana','athletics','deception','history','insight','intimidation','investigation','medicine','nature','perception','performance','persuasion','religion','sleight_of_hand','stealth','survival'],['dexterity','charisma'],'Armaduras leves','Armas simples, bestas de mão, espadas longas, rapieiras e espadas curtas','Inspiração Errante'],
+['cleric','✥','Clérigo',8,2,['history','insight','medicine','persuasion','religion'],['wisdom','charisma'],'Armaduras leves, médias e escudos','Armas simples','Bênção do Alvorecer'],
+['druid','❧','Druida',8,2,['arcana','animal_handling','insight','medicine','nature','perception','religion','survival'],['intelligence','wisdom'],'Armaduras leves, médias e escudos','Armas druidas tradicionais','Vínculo Verdejante'],
+['fighter','⚔','Guerreiro',10,2,['acrobatics','animal_handling','athletics','history','insight','intimidation','perception','survival'],['strength','constitution'],'Armaduras leves, médias, pesadas e escudos','Armas simples e marciais','Escola de Armas'],
+['monk','☯','Monge',8,2,['acrobatics','athletics','history','insight','religion','stealth'],['strength','dexterity'],'Nenhuma','Armas simples e espadas curtas','Disciplina Interior'],
+['paladin','♜','Paladino',10,2,['athletics','insight','intimidation','medicine','persuasion','religion'],['wisdom','charisma'],'Armaduras leves, médias, pesadas e escudos','Armas simples e marciais','Voto da Aurora'],
+['ranger','➶','Patrulheiro',10,3,['animal_handling','athletics','insight','investigation','nature','perception','stealth','survival'],['strength','dexterity'],'Armaduras leves, médias e escudos','Armas simples e marciais','Marca da Caçada'],
+['rogue','⌁','Ladino',8,4,['acrobatics','athletics','deception','insight','intimidation','investigation','perception','performance','persuasion','sleight_of_hand','stealth'],['dexterity','intelligence'],'Armaduras leves','Armas simples, bestas de mão, espadas longas, rapieiras e espadas curtas','Golpe Calculado'],
+['sorcerer','✺','Feiticeiro',6,2,['arcana','deception','insight','intimidation','persuasion','religion'],['constitution','charisma'],'Nenhuma','Adagas, dardos, fundas, bordões e bestas leves','Centelha Inata'],
+['warlock','☽','Bruxo',8,2,['arcana','deception','history','intimidation','investigation','nature','religion'],['wisdom','charisma'],'Armaduras leves','Armas simples','Selo do Pacto'],
+['wizard','✧','Mago',6,2,['arcana','history','insight','investigation','medicine','religion'],['intelligence','wisdom'],'Nenhuma','Adagas, dardos, fundas, bordões e bestas leves','Caderno de Fórmulas']];
+const SKILLS={acrobatics:'Acrobacia',animal_handling:'Lidar com Animais',arcana:'Arcanismo',athletics:'Atletismo',deception:'Enganação',history:'História',insight:'Intuição',intimidation:'Intimidação',investigation:'Investigação',medicine:'Medicina',nature:'Natureza',perception:'Percepção',performance:'Atuação',persuasion:'Persuasão',religion:'Religião',sleight_of_hand:'Prestidigitação',stealth:'Furtividade',survival:'Sobrevivência'};
+const ORDER=['identity','body','face','hair','marks','gear','class','summary'];
+const S={classId:'fighter',step:'identity',name:'',surname:'',presentation:'masculina',skills:[],face:0,hair:0,beard:0,skin:1,eyes:0,hairColor:0,build:2,muscle:2,height:2,age:2,mark:0,gear:0};
+const $=id=>document.getElementById(id), current=()=>CLASSES.find(c=>c[0]===S.classId), fullName=()=>[S.name,S.surname].filter(Boolean).join(' ');
+function notify(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(notify.timer);notify.timer=setTimeout(()=>$('toast').hidden=true,3000)}
+function setStep(step){S.step=step;document.querySelectorAll('.step').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.step===step)));document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==step);if(step==='class')renderClass();if(step==='summary')renderSummary();$('back').disabled=step==='identity';$('next').textContent=step==='summary'?'Concluir revisão':'Próximo  ›'}
+document.querySelectorAll('.step').forEach(b=>b.addEventListener('click',()=>setStep(b.dataset.step)));
+function renderClasses(){const root=$('classList');root.innerHTML='';CLASSES.forEach(c=>{const b=document.createElement('button');b.type='button';b.className='class-option';b.setAttribute('aria-pressed',String(c[0]===S.classId));const icon=document.createElement('span');icon.className='class-icon';icon.textContent=c[1];const name=document.createElement('span');name.className='class-name';name.textContent=c[2];b.append(icon,name);b.addEventListener('click',()=>{S.classId=c[0];S.skills=[];renderClasses();renderClass();updateHero()});root.append(b)})}
+function renderClass(){const c=current(),abilities={strength:'Força',dexterity:'Destreza',constitution:'Constituição',intelligence:'Inteligência',wisdom:'Sabedoria',charisma:'Carisma'};$('classFacts').innerHTML=[['Dado de vida','d'+c[3]],['Resistências',c[6].map(x=>abilities[x]).join(' e ')],['Armaduras',c[7]],['Armas',c[8]],['Característica inicial',c[9]],['Guilda','Elegibilidade no nível 5 (6.500 XP), após rito']].map(x=>'<div class="fact"><b>'+x[0]+'</b>'+x[1]+'</div>').join('');const root=$('skills');root.innerHTML='';c[5].forEach(id=>{const l=document.createElement('label');l.className='skill';const i=document.createElement('input');i.type='checkbox';i.checked=S.skills.includes(id);i.addEventListener('change',()=>{if(i.checked&&S.skills.length>=c[4]){i.checked=false;notify('Esta classe permite '+c[4]+' perícias.');return}if(i.checked)S.skills.push(id);else S.skills=S.skills.filter(x=>x!==id);skillCount()});l.append(i,document.createTextNode(SKILLS[id]||id));root.append(l)});skillCount()}
+function skillCount(){$('skillCount').textContent=S.skills.length+' / '+current()[4]+' perícias selecionadas.'}
+function updateHero(){const c=current(),skins=['#efc69c','#c58e68','#9e674d','#754a38','#493027'],hair=['#b9b7ae','#4b3025','#9b8b70','#d0c9b8','#252322'],eyes=['#bd8950','#8b633b','#82905b','#687f99','#8d8e8b'];$('heroName').textContent=fullName()||'Seu personagem';$('heroClass').textContent=c[2]+' · Nível 1';$('head').setAttribute('fill',skins[S.skin]);$('hair').setAttribute('fill',hair[S.hairColor]);$('eyeL').setAttribute('fill',eyes[S.eyes]);$('eyeR').setAttribute('fill',eyes[S.eyes]);$('portraitHead').setAttribute('fill',skins[S.skin]);$('portraitHair').setAttribute('fill',hair[S.hairColor]);$('portraitBeard').style.display=S.presentation==='feminina'||S.beard===4?'none':'';$('beard').style.display=$('portraitBeard').style.display;
+const facePaths=['M165 105Q158 55 205 48Q260 40 276 94L264 170Q245 208 205 202Q165 194 157 152Z','M165 105Q158 55 205 48Q260 40 276 94L260 168Q242 204 205 204Q168 198 157 152Z','M160 105Q158 55 205 48Q260 40 276 94L270 170Q245 212 205 202Q160 194 157 152Z','M165 105Q158 55 205 48Q260 40 276 94L264 160Q245 196 205 202Q165 194 157 152Z','M165 105Q158 55 205 48Q260 40 276 94L264 170Q245 208 205 202Q165 194 157 152Z'];$('head').setAttribute('d',facePaths[S.face]);
+const hairPaths=['M156 105Q145 60 187 37Q238 13 274 65L277 112Q248 79 218 82Q188 100 160 135Z','M156 105Q145 60 187 37Q238 13 274 65L277 112Q248 79 218 82Q188 100 160 135Z','M156 105Q150 70 185 43Q238 12 274 65L270 108Q240 75 214 85Q185 100 160 130Z','M156 105Q145 45 187 30Q238 5 274 60L282 225Q260 248 245 220L252 118Q220 82 188 88Q168 105 160 142Z','M156 105Q145 70 187 48Q238 25 274 70L277 112Q248 85 218 90Q188 105 160 135Z'];$('hair').setAttribute('d',hairPaths[S.hair]);
+const beardPaths=['M174 154Q206 184 250 151Q248 202 212 208Q178 198 174 154Z','M177 157Q207 178 247 155Q245 190 212 195Q180 190 177 157Z','M170 151Q207 183 254 149Q255 220 211 224Q170 210 170 151Z','M178 158Q207 176 246 157Q242 190 212 195Q181 190 178 158Z','M170 150Q207 184 254 150Q254 212 211 218Q170 206 170 150Z'];$('beard').setAttribute('d',beardPaths[S.beard]);$('beard').style.display=S.presentation==='feminina'||S.beard===4?'none':'';
+const torso=S.presentation==='feminina'?'M160 225Q220 195 280 230L300 415 280 568 150 568 130 400Z':'M145 220Q220 188 295 225L328 415 296 575 145 568 110 405Z';$('bodyArmor').setAttribute('d',torso);$('bodyArmor').style.transform='scale('+(0.92+S.muscle*.04)+',1)';$('heroArt').style.transform='scaleY('+(0.92+S.height*.04)+') scaleX('+(0.94+S.build*.03)+')';
+const armors=['#9a8769','#626b73','#7b4c36','#484d3f','#8b7a58'],capes=['#672a2b','#1d2d3b','#39302a','#26372d','#4a3826'];$('bodyArmor').setAttribute('fill',armors[S.gear]);$('cape').setAttribute('fill',capes[S.gear]);const markPaths=['','M178 130l18 8-12 18','M180 180q28 10 55-2','M190 115l-8 32 12 7','M180 170l18 9 20-8'];$('marks').setAttribute('d',markPaths[S.mark]);$('marks').setAttribute('opacity',S.mark===0?'0':'.85');
+const labels=['Muito esguia','Esguia','Média','Robusta','Muito robusta'];['build','muscle','height','age'].forEach(k=>$(k+'Out').textContent=S[k]+1)}
+function renderPresets(id,key,count){const root=$(id);root.innerHTML='';for(let i=0;i<count;i++){const b=document.createElement('button');b.className='preset';b.type='button';b.setAttribute('aria-pressed',String(S[key]===i));b.setAttribute('aria-label',key+' '+(i+1));b.innerHTML='<svg viewBox="0 0 70 70"><rect width="70" height="70" fill="#211b17"/><path d="M5 70Q8 43 35 40Q62 43 65 70" fill="#292b2d"/><path d="M17 28Q16 5 36 6Q56 7 54 31L49 49Q35 61 22 47Z" fill="#b27c59" stroke="#17110e" stroke-width="2"/><path d="M15 27Q9 4 34 2Q58 0 57 27L50 22Q38 12 20 32Z" fill="#8d8272"/><path d="M20 38Q35 56 51 36Q52 57 36 61Q19 55 20 38" fill="#3c3029"/></svg>';b.addEventListener('click',()=>{S[key]=i;renderPresets(id,key,count);updateHero()});root.append(b)}}
+function renderPalette(id,colors,key){const root=$(id);root.innerHTML='';colors.forEach((color,i)=>{const b=document.createElement('button');b.type='button';b.className='swatch';b.style.background=color;b.setAttribute('aria-label',key+' '+(i+1));b.setAttribute('aria-pressed',String(S[key]===i));b.addEventListener('click',()=>{S[key]=i;renderPalette(id,colors,key);updateHero()});root.append(b)})}
+function renderSummary(){const c=current();$('summaryFacts').innerHTML=[['Nome',fullName()||'—'],['Classe',c[2]+' · Nível 1'],['Dado de vida','d'+c[3]],['PV iniciais','Máximo do dado de vida + Constituição (mínimo 1)'],['Perícias',S.skills.map(x=>SKILLS[x]).join(', ')||'Ainda não escolhidas'],['Raça / origem','Humano / Soldado'],['Guilda','Nenhuma · elegibilidade no nível 5 após rito'],['Aparência',S.presentation+' · preset facial '+(S.face+1)]].map(x=>'<div class="fact"><b>'+x[0]+'</b>'+x[1]+'</div>').join('')}
+function sanitize(el){const old=el.value;const value=old.normalize('NFC').replace(/[^\p{L}\p{N}]/gu,'').slice(0,24);if(old!==value)el.value=value;return value}
+$('name').addEventListener('input',()=>{S.name=sanitize($('name'));updateHero()});$('surname').addEventListener('input',()=>{S.surname=sanitize($('surname'));updateHero()});$('presentation').addEventListener('change',e=>{S.presentation=e.target.value;updateHero()});
+['build','muscle','height','age'].forEach(k=>$(k).addEventListener('input',e=>{S[k]=Number(e.target.value);updateHero()}));
+$('back').addEventListener('click',()=>{const i=ORDER.indexOf(S.step);setStep(ORDER[Math.max(0,i-1)])});
+$('next').addEventListener('click',()=>{if(S.step==='identity'&&!/^[\p{L}\p{N}]{1,24}$/u.test(S.name)){notify('Informe um primeiro nome válido antes de continuar.');$('name').focus();return}if(S.step==='class'&&S.skills.length!==current()[4]){notify('Escolha exatamente '+current()[4]+' perícias para '+current()[2]+'.');return}const i=ORDER.indexOf(S.step);if(i<ORDER.length-1)setStep(ORDER[i+1]);else notify('Revisão concluída. Nenhuma ficha foi enviada ou salva.')});
+renderClasses();renderPresets('faces','face',5);renderPresets('hairs','hair',5);renderPresets('beards','beard',5);renderPresets('markGrid','mark',5);renderPresets('gearGrid','gear',5);
+renderPalette('skins',['#efc69c','#c58e68','#9e674d','#754a38','#493027'],'skin');renderPalette('eyes',['#bd8950','#8b633b','#82905b','#687f99','#8d8e8b'],'eyes');renderPalette('hairColors',['#b9b7ae','#4b3025','#9b8b70','#d0c9b8','#252322'],'hairColor');renderClass();updateHero();setStep('identity');
 </script>
 </body></html>
