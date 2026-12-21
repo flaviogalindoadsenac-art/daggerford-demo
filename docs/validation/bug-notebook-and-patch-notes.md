@@ -99,3 +99,15 @@ PR: #2 (em correção; publicação condicionada à verificação automatizada e
 - **Verificado no código:** nome inicial vazio; doze classes; oito etapas; ativo pictórico referenciado; cenário referenciado.
 - **Pendente:** validar execução em navegador real e Android; VIS-005 (controles cosméticos ainda não alteram integralmente a arte PNG); integração de ficha/servidor permanece fora do escopo desta demonstração.
 - **Novo item:** CSS-001 — regra de fundo concatenada. Estado: corrigido estaticamente; aguarda CI.
+
+
+### 2026-12-21 — Paisagem e refinamento funcional do criador
+- Adicionado manifesto PWA com `orientation: landscape` e apresentação fullscreen; a tela START solicita fullscreen e bloqueio de orientação horizontal após gesto do usuário.
+- A tela de criação também oferece tentativa explícita de entrar em paisagem quando o navegador abre em retrato. A API pode ser recusada pelo navegador; a alternativa manual permanece.
+- Corrigido o `min-height: 420px` que podia cortar a interface em celulares horizontais com altura menor.
+- Separados os campos de sexo e apresentação visual para Humano, sem atribuir regras mecânicas a essas escolhas.
+- O retrato lateral agora recebe as escolhas de formato facial, cabelo, barba, tom de pele e olhos; os ajustes corporais refletem-se no enquadramento. A arte central de corpo inteiro continua sendo a arte-base, sem fingir que os cosméticos alteram pixels que não alteram.
+- As doze classes e as quantidades/listas de perícias continuam alinhadas ao catálogo M06. Não foram criadas regras de atributos, ancestrais ou origens ausentes.
+- **Não executado:** teste visual em navegador real e Android; bloqueio de orientação depende de suporte do navegador/instalação PWA.
+- **Pendente:** cena animada do rio e da cidade. M03/M09 definem a praça, edifícios, portão e topologia, mas não definem curso/posição do rio nem uma composição visual de margem; não inventar geografia. A animação cinematográfica do fundo fica adiada até existir a referência/topologia aprovada.
+- **Pendente:** VIS-005/VIS-007 — variantes pictóricas do corpo inteiro e sincronização total dos cosméticos/classes dependem de novos ativos artísticos; preservar a arte-base aprovada.
