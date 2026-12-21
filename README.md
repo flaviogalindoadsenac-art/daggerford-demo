@@ -6,7 +6,7 @@ Esta é uma demonstração independente para navegador. O repositório público 
 
 A primeira referência do projeto define a composição-base (classes à esquerda, personagem em corpo inteiro ao centro, fortaleza ao fundo e painel ornamentado à direita). A segunda referência define o refinamento de aparência. As duas são complementares e estão versionadas em `assets/art/`.
 
-A cena usa arte pictórica original do protagonista e da fortaleza, produzida a partir exclusivamente dessas referências. A apresentação é horizontal; em dispositivos na vertical, a tela solicita rotação.
+A cena usa arte pictórica original do protagonista e da fortaleza, produzida a partir exclusivamente dessas referências. A demonstração declara orientação preferencial paisagem no manifesto PWA e tenta bloquear a orientação horizontal após a interação inicial. Em navegadores que não permitem a API, mantém aviso de rotação.
 
 ## Fluxo disponível
 
