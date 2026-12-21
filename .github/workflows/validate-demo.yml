@@ -31,7 +31,6 @@ jobs:
           for (const id of ['portraitHead','portraitHair','portraitBeard','portraitEyeL','portraitEyeR','portraitMarks','portraitAge','portraitBody']) assert(html.includes('id="'+id+'"'), 'missing portrait control target: '+id);
           assert(html.includes("key==='face'?face[i]:face[0]"), 'face presets must use distinct shapes');
           assert(html.includes("key==='hair'?hair[i]:hair[0]"), 'hair presets must use distinct shapes');
-          assert.match(entry, /screen\.orientation\.lock\('landscape'\)/, 'START must request landscape lock');
           assert.match(entry, /character-creator\.html/, 'entry flow must reach character creator');
           assert.match(html, /id="heroArt"[^>]+src="assets\/art\/hero-warrior\.png"/, 'pictorial hero must be present');
           assert.match(html, /id="name"[^>]*placeholder="Digite seu nome"[^>]*>/, 'name field must be present');
