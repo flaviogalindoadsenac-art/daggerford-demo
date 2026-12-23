@@ -1,8 +1,6 @@
 name: Relatar problema na demonstração
 description: Informe um erro observado no site público de Crônicas de Daggerford.
 title: "[Erro] "
-labels:
-  - bug
 body:
   - type: markdown
     attributes:
