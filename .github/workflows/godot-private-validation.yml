@@ -144,7 +144,7 @@ jobs:
               run_import
               for script in \
                 test_core_d20.gd test_network_protocol.gd test_world_grid.gd \
-                test_m03_town_scene.gd test_movement_rules.gd test_combat_engine.gd \
+                test_m03_town_scene.gd test_movement_rules.gd test_combat_engine.gd test_explorer_player_scene.gd \
                 test_class_progression.gd test_skill_engine.gd test_inventory.gd \
                 test_m09_script_loading.gd test_npc_routines.gd test_daggerford_locations.gd \
                 test_animal_persistence_adapter.gd test_animal_genetics_engine.gd \
