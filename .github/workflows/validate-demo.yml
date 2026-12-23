@@ -24,6 +24,10 @@ jobs:
           const entry = fs.readFileSync('index.html', 'utf8');
           const html = fs.readFileSync('character-creator.html', 'utf8');
           const manifest = JSON.parse(fs.readFileSync('manifest.webmanifest', 'utf8'));
+          const bugForm = fs.readFileSync('.github/ISSUE_TEMPLATE/bug_report.yml', 'utf8');
+          assert(bugForm.includes('são públicos'), 'public issue form must disclose that reports are public');
+          assert(bugForm.includes('Não anexe arquivos de log'), 'public issue form must reject diagnostic log attachments');
+          assert(bugForm.includes('Confirmação de privacidade'), 'public issue form must require a privacy confirmation');
           assert.strictEqual(manifest.orientation, 'landscape', 'PWA must prefer landscape orientation');
           assert(entry.includes("screen.orientation.lock('landscape')"), 'START must request landscape lock');
           assert(entry.includes('id="landscapePrompt"') && entry.includes('id="landscapeStart"'), 'intro must offer a portrait-to-landscape action');
