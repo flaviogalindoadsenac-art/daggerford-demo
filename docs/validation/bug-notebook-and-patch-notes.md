@@ -140,3 +140,12 @@ PR: #2 (em correção; publicação condicionada à verificação automatizada e
 - **Verificado na API do GitHub:** arquivo criado na branch da PR; README atualizado na mesma branch. Nenhuma alteração foi feita no repositório principal privado, nenhuma publicação/Pages foi alterada e a PR não foi mesclada.
 - **Pendente:** aguardar a CI após estes commits; testar o formulário na interface do GitHub; executar teste visual real do intro/criador em navegador e Android horizontal; integrar o vídeo cinematográfico somente quando o MP4 estiver disponível no repositório; produzir variantes pictóricas completas do protagonista sem substituir a composição aprovada.
 - **Limite de privacidade:** o canal é público por natureza do GitHub Issues. O formulário reduz a solicitação de dados e avisa sobre exposição, mas não é um canal confidencial nem um sistema privado de suporte.
+
+
+### 2026-12-23 — Verificação automatizada do formulário de relatos
+
+- O workflow `.github/workflows/validate-demo.yml` foi ampliado para verificar a presença do aviso de que os relatos são públicos, a proibição de anexar logs e a confirmação obrigatória de privacidade no formulário.
+- Removida a dependência de um rótulo GitHub específico no formulário, evitando depender de um label cuja existência não foi confirmada.
+- Commit do formulário sem rótulo: `5e9c5149bef22f000cd4b5026498531b22c50848`.
+- Execução de validação iniciada para esse commit: [run 51328396199](https://github.com/flaviogalindoadsenac-art/daggerford-demo/actions/runs/51328396199). No momento deste registro, o job ainda estava em andamento; não declarar aprovação até a conclusão.
+- O formulário e os documentos foram conferidos novamente na branch da PR. A PR segue draft; não houve merge nem alteração de publicação.
