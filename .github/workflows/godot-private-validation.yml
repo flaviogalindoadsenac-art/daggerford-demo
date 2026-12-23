@@ -11,7 +11,7 @@ on:
           - m09
           - m10
           - regression
-        default: m09
+        default: m10
 
 permissions:
   contents: read
@@ -65,6 +65,9 @@ jobs:
           PROJECT_DIR="$GITHUB_WORKSPACE/private-source"
           GODOT="$GODOT_BIN"
           LOG_FILE="$RUNNER_TEMP/godot-test.log"
+
+          echo "Selected validation suite: $SUITE"
+          case "$SUITE" in m09|m10|regression) ;; *) echo "Invalid or missing suite selection."; exit 2 ;; esac
 
           run_test() {
             local label="$1"
