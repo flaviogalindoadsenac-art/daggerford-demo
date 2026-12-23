@@ -16,8 +16,9 @@ Este procedimento usa o runner hospedado gratuito do repositório público para 
 1. Abra a aba **Actions** do repositório público.
 2. Selecione **Validate private Godot project (free public runner)**.
 3. Clique em **Run workflow**.
-4. Escolha uma suíte. Comece por `m09`; execute `m10` somente depois de M09 passar. `regression` roda a suíte ampla.
-5. Consulte os resultados resumidos do job.
+4. Escolha explicitamente `m10` para validar animais, genética, interface, persistência e integração ENet. `m10` também é a opção padrão do formulário; confira o campo antes de clicar em **Run workflow**. Para repetir M09, selecione `m09`. `regression` roda a suíte ampla.
+5. No log do passo **Run selected Godot suite**, confirme a linha `Selected validation suite: m10` e depois confira cada linha `PASS:`. Um job verde sem essa confirmação não comprova a suíte desejada.
+6. Consulte os resultados resumidos do job.
 
 ## Privacidade e custo
 
