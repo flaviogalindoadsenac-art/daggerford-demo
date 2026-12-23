@@ -11,7 +11,16 @@ on:
           - m09
           - m10
           - regression
+          - 3d-lab
         default: m10
+      source_ref:
+        description: Private repository branch to validate
+        required: true
+        type: choice
+        options:
+          - main
+          - prototype/3d-exploration-lab
+        default: main
 
 permissions:
   contents: read
@@ -42,7 +51,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: flaviogalindoadsenac-art/cronicas-de-daggerford
-          ref: main
+          ref: ${{ inputs.source_ref }}
           token: ${{ secrets.DAGGERFORD_PRIVATE_READ_TOKEN }}
           path: private-source
           persist-credentials: false
@@ -67,7 +76,7 @@ jobs:
           LOG_FILE="$RUNNER_TEMP/godot-test.log"
 
           echo "Selected validation suite: $SUITE"
-          case "$SUITE" in m09|m10|regression) ;; *) echo "Invalid or missing suite selection."; exit 2 ;; esac
+          case "$SUITE" in m09|m10|regression|3d-lab) ;; *) echo "Invalid or missing suite selection."; exit 2 ;; esac
 
           run_test() {
             local label="$1"
@@ -139,6 +148,10 @@ jobs:
               run_test "M13 animal persistence adapter" "test_animal_persistence_adapter.gd"
               run_test "M13 save service round-trip" "test_save_service.gd"
               run_test "M10 server-authoritative animal intent" "test_animal_authority_service.gd"
+              ;;
+            3d-lab)
+              run_import
+              run_test "3D isolated exploration lab structure" "test_3d_exploration_lab.gd"
               ;;
             regression)
               run_import
