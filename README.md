@@ -27,4 +27,8 @@ A cena usa arte pictórica original do protagonista e da fortaleza, produzida a 
 
 ## Desenvolvimento
 
-Branch de trabalho: `feature/mobile-landscape-controls-redesign`. Consulte o [caderno de bugs e notas de correção](docs/validation/bug-notebook-and-patch-notes.md) para limitações e evidências.
+Branch de trabalho: `feature/landscape-intro-character-refinement` (PR #3, ainda em rascunho). Consulte o [caderno de bugs e notas de correção](docs/validation/bug-notebook-and-patch-notes.md) para limitações e evidências.
+
+## Relatar um problema
+
+Use o [formulário público de relato de erro](https://github.com/flaviogalindoadsenac-art/daggerford-demo/issues/new?template=bug_report.yml). Os relatos são issues públicas do GitHub. **Não envie dados pessoais, credenciais, links privados, logs, arquivos de diagnóstico ou informações do repositório privado.** Capturas de tela são opcionais e devem mostrar somente a demonstração pública, sem dados pessoais. O formulário não solicita nem coleta logs ou diagnósticos internos.
