@@ -90,6 +90,25 @@ jobs:
             fi
           }
 
+          run_enet() {
+            local label="$1"
+            local server_log="$RUNNER_TEMP/godot-server.log"
+            local client_log="$RUNNER_TEMP/godot-client.log"
+            timeout 30s "$GODOT" --headless --path "$PROJECT_DIR/godot" --script res://tests/test_animal_multiplayer_session.gd -- --server >"$server_log" 2>&1 &
+            local server_pid=$!
+            sleep 1
+            "$GODOT" --headless --path "$PROJECT_DIR/godot" --script res://tests/test_animal_multiplayer_session.gd -- --client >"$client_log" 2>&1
+            local client_status=$?
+            wait "$server_pid"
+            local server_status=$?
+            if [ "$client_status" -eq 0 ] && [ "$server_status" -eq 0 ]; then
+              echo "PASS: $label"
+            else
+              echo "FAIL: $label (server/client details withheld because this workflow runs in a public repository)."
+              return 1
+            fi
+          }
+
           case "$SUITE" in
             m09)
               run_test "M09 world grid" "test_world_grid.gd"
@@ -111,7 +130,7 @@ jobs:
               run_test "M10 animal visual world integration" "test_animal_visual_world.gd"
               run_test "M10 mobile animal management screen" "test_animal_management_screen.gd"
               run_test "M10 mobile animal management presenter" "test_animal_management_presenter.gd"
-              run_test "M02/M10 two-process ENet integration" "test_animal_multiplayer_session.gd"
+              run_enet "M02/M10 two-process ENet integration"
               run_test "M13 animal persistence adapter" "test_animal_persistence_adapter.gd"
               run_test "M13 save service round-trip" "test_save_service.gd"
               run_test "M10 server-authoritative animal intent" "test_animal_authority_service.gd"
