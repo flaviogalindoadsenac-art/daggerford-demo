@@ -99,3 +99,53 @@ PR: #2 (em correção; publicação condicionada à verificação automatizada e
 - **Verificado no código:** nome inicial vazio; doze classes; oito etapas; ativo pictórico referenciado; cenário referenciado.
 - **Pendente:** validar execução em navegador real e Android; VIS-005 (controles cosméticos ainda não alteram integralmente a arte PNG); integração de ficha/servidor permanece fora do escopo desta demonstração.
 - **Novo item:** CSS-001 — regra de fundo concatenada. Estado: corrigido estaticamente; aguarda CI.
+
+
+### 2026-12-21 — Paisagem e refinamento funcional do criador
+- Adicionado manifesto PWA com `orientation: landscape` e apresentação fullscreen; a tela START solicita fullscreen e bloqueio de orientação horizontal após gesto do usuário.
+- A tela de criação também oferece tentativa explícita de entrar em paisagem quando o navegador abre em retrato. A API pode ser recusada pelo navegador; a alternativa manual permanece.
+- Corrigido o `min-height: 420px` que podia cortar a interface em celulares horizontais com altura menor.
+- Separados os campos de sexo e apresentação visual para Humano, sem atribuir regras mecânicas a essas escolhas.
+- O retrato lateral agora recebe as escolhas de formato facial, cabelo, barba, tom de pele e olhos; os ajustes corporais refletem-se no enquadramento. A arte central de corpo inteiro continua sendo a arte-base, sem fingir que os cosméticos alteram pixels que não alteram.
+- As doze classes e as quantidades/listas de perícias continuam alinhadas ao catálogo M06. Não foram criadas regras de atributos, ancestrais ou origens ausentes.
+- **Não executado:** teste visual em navegador real e Android; bloqueio de orientação depende de suporte do navegador/instalação PWA.
+- **Pendente:** cena animada do rio e da cidade. M03/M09 definem a praça, edifícios, portão e topologia, mas não definem curso/posição do rio nem uma composição visual de margem; não inventar geografia. A animação cinematográfica do fundo fica adiada até existir a referência/topologia aprovada.
+- **Pendente:** VIS-005/VIS-007 — variantes pictóricas do corpo inteiro e sincronização total dos cosméticos/classes dependem de novos ativos artísticos; preservar a arte-base aprovada.
+
+
+### 2026-12-21 — Revisão dos presets e cena de abertura
+- Revisados os cinco presets de rosto, cabelo, barba, marcas e equipamento. Corrigida a condição de seleção dos arrays: os nomes internos recebidos eram singulares, mas a função comparava plurais; agora cada miniatura usa sua variação real.
+- A prévia lateral passou a apresentar marcas cosméticas e sinais de idade, além de pele, olhos, cabelo, barba e paleta de equipamento.
+- Produzido um estudo de movimento de 5 s / 16:9 / 720p para a abertura: Daggerford fortificada junto ao rio, ponte de pedra, névoa fluvial, árvore central e luzes quentes. Inspecionados quatro quadros; arquitetura estável e movimento sutil de água/névoa. Custo: 0 créditos, uso de 1 das 2 gerações de vídeo gratuitas disponíveis.
+- **Não integrado ao site:** a entrega do vídeo foi gerada e está disponível na biblioteca do projeto Magnific, mas o link de download temporário não pôde ser recuperado pelo ambiente de integração para versionamento no GitHub. Não inserir URL privada/temporária no site.
+- **Próximo passo da abertura:** importar o MP4 ao repositório e configurar loop silencioso, poster e fallback estático assim que o arquivo puder ser transferido; preservar o carregamento de 30 segundos sem alteração.
+- **Pendente funcional do criador:** a arte de corpo inteiro permanece a variante masculina de guerreiro. Retrato e controles laterais foram sincronizados, mas variações pictóricas completas para sexo/apresentação e doze classes exigem novos ativos de corpo inteiro. Não declarar o criador totalmente integrado até isso ser resolvido.
+
+
+#### Evidência CI — 2026-12-21
+- Workflow `Validate browser demo` executado no commit da branch: run [50796031738](https://github.com/flaviogalindoadsenac-art/daggerford-demo/actions/runs/50796031738).
+- Job `static-validation`: **success**; checkout e etapa de validação concluídos.
+- O teste verificou manifesto paisagem, solicitação de bloqueio horizontal, aviso/ação na tela inicial, controles do retrato, nome vazio, doze classes, oito etapas, fundo pictórico, ativos e sintaxe JavaScript.
+- Esta evidência não representa teste visual em navegador ou aparelho Android.
+
+
+---
+
+### 2026-12-23 — Canal público de relatos e revisão da PR #3
+
+- Branch inspecionada: `feature/landscape-intro-character-refinement`; PR #3 permanece aberta, em rascunho e não mesclada. Não houve comentários nem revisões formais registrados na consulta.
+- Commit-base observado na revisão: `1948551cce68744accd453d5753d2832d17ad6e8`. A execução do workflow **Validate browser demo** para esse commit terminou com conclusão `success`: [run 50796119622](https://github.com/flaviogalindoadsenac-art/daggerford-demo/actions/runs/50796119622). Trata-se de validação estática, não de teste visual em navegador ou Android.
+- Adicionado `.github/ISSUE_TEMPLATE/bug_report.yml`: formulário público com área do problema, navegador/dispositivo opcional, passos, resultado esperado/observado e confirmação obrigatória de privacidade. O formulário alerta que issues são públicas e proíbe dados pessoais/sensíveis, credenciais, links privados, logs e anexos de diagnóstico.
+- README atualizado para apontar para a branch/PR atual e oferecer acesso direto ao formulário. O aviso informa que os relatos são públicos e que não se devem anexar diagnósticos ou informações privadas.
+- **Verificado na API do GitHub:** arquivo criado na branch da PR; README atualizado na mesma branch. Nenhuma alteração foi feita no repositório principal privado, nenhuma publicação/Pages foi alterada e a PR não foi mesclada.
+- **Pendente:** aguardar a CI após estes commits; testar o formulário na interface do GitHub; executar teste visual real do intro/criador em navegador e Android horizontal; integrar o vídeo cinematográfico somente quando o MP4 estiver disponível no repositório; produzir variantes pictóricas completas do protagonista sem substituir a composição aprovada.
+- **Limite de privacidade:** o canal é público por natureza do GitHub Issues. O formulário reduz a solicitação de dados e avisa sobre exposição, mas não é um canal confidencial nem um sistema privado de suporte.
+
+
+### 2026-12-23 — Verificação automatizada do formulário de relatos
+
+- O workflow `.github/workflows/validate-demo.yml` foi ampliado para verificar a presença do aviso de que os relatos são públicos, a proibição de anexar logs e a confirmação obrigatória de privacidade no formulário.
+- Removida a dependência de um rótulo GitHub específico no formulário, evitando depender de um label cuja existência não foi confirmada.
+- Commit do formulário sem rótulo: `5e9c5149bef22f000cd4b5026498531b22c50848`.
+- Execução de validação iniciada para esse commit: [run 51328396199](https://github.com/flaviogalindoadsenac-art/daggerford-demo/actions/runs/51328396199). No momento deste registro, o job ainda estava em andamento; não declarar aprovação até a conclusão.
+- O formulário e os documentos foram conferidos novamente na branch da PR. A PR segue draft; não houve merge nem alteração de publicação.

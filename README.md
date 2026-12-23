@@ -6,7 +6,7 @@ Esta é uma demonstração independente para navegador. O repositório público 
 
 A primeira referência do projeto define a composição-base (classes à esquerda, personagem em corpo inteiro ao centro, fortaleza ao fundo e painel ornamentado à direita). A segunda referência define o refinamento de aparência. As duas são complementares e estão versionadas em `assets/art/`.
 
-A cena usa arte pictórica original do protagonista e da fortaleza, produzida a partir exclusivamente dessas referências. A apresentação é horizontal; em dispositivos na vertical, a tela solicita rotação.
+A cena usa arte pictórica original do protagonista e da fortaleza, produzida a partir exclusivamente dessas referências. A demonstração declara orientação preferencial paisagem no manifesto PWA e tenta bloquear a orientação horizontal após a interação inicial. Em navegadores que não permitem a API, mantém aviso de rotação.
 
 ## Fluxo disponível
 
@@ -27,4 +27,8 @@ A cena usa arte pictórica original do protagonista e da fortaleza, produzida a 
 
 ## Desenvolvimento
 
-Branch de trabalho: `feature/mobile-landscape-controls-redesign`. Consulte o [caderno de bugs e notas de correção](docs/validation/bug-notebook-and-patch-notes.md) para limitações e evidências.
+Branch de trabalho: `feature/landscape-intro-character-refinement` (PR #3, ainda em rascunho). Consulte o [caderno de bugs e notas de correção](docs/validation/bug-notebook-and-patch-notes.md) para limitações e evidências.
+
+## Relatar um problema
+
+Use o [formulário público de relato de erro](https://github.com/flaviogalindoadsenac-art/daggerford-demo/issues/new?template=bug_report.yml). Os relatos são issues públicas do GitHub. **Não envie dados pessoais, credenciais, links privados, logs, arquivos de diagnóstico ou informações do repositório privado.** Capturas de tela são opcionais e devem mostrar somente a demonstração pública, sem dados pessoais. O formulário não solicita nem coleta logs ou diagnósticos internos.

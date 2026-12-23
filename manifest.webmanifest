@@ -1,0 +1,11 @@
+{
+  "name": "Crônicas de Daggerford",
+  "short_name": "Daggerford",
+  "description": "Demonstração de fantasia sombria em orientação paisagem.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#08090b",
+  "theme_color": "#090a0c"
+}
