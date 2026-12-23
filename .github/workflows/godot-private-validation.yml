@@ -1,0 +1,142 @@
+name: Validate private Godot project (free public runner)
+
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Test suite to execute against the private repository
+        required: true
+        type: choice
+        options:
+          - m09
+          - m10
+          - regression
+        default: m09
+
+permissions:
+  contents: read
+
+concurrency:
+  group: private-godot-validation
+  cancel-in-progress: false
+
+jobs:
+  godot-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout public validation harness
+        uses: actions/checkout@v4
+
+      - name: Check read-only private repository credential
+        env:
+          PRIVATE_REPO_TOKEN: ${{ secrets.DAGGERFORD_PRIVATE_READ_TOKEN }}
+        shell: bash
+        run: |
+          if [ -z "$PRIVATE_REPO_TOKEN" ]; then
+            echo "Required repository secret DAGGERFORD_PRIVATE_READ_TOKEN is not configured."
+            exit 2
+          fi
+
+      - name: Checkout private game source (not copied into public repository)
+        uses: actions/checkout@v4
+        with:
+          repository: flaviogalindoadsenac-art/cronicas-de-daggerford
+          ref: main
+          token: ${{ secrets.DAGGERFORD_PRIVATE_READ_TOKEN }}
+          path: private-source
+          persist-credentials: false
+
+      - name: Download Godot 4.4.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://github.com/godotengine/godot/releases/download/4.4.1-stable/Godot_v4.4.1-stable_linux.x86_64.zip -o "$RUNNER_TEMP/godot.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          chmod +x "$RUNNER_TEMP/godot/Godot_v4.4.1-stable_linux.x86_64"
+          echo "GODOT_BIN=$RUNNER_TEMP/godot/Godot_v4.4.1-stable_linux.x86_64" >> "$GITHUB_ENV"
+
+      - name: Run selected Godot suite with sanitized public output
+        env:
+          SUITE: ${{ inputs.suite }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          PROJECT_DIR="$GITHUB_WORKSPACE/private-source"
+          GODOT="$GODOT_BIN"
+          LOG_FILE="$RUNNER_TEMP/godot-test.log"
+
+          run_test() {
+            local label="$1"
+            local script="$2"
+            if [ ! -f "$PROJECT_DIR/godot/tests/$script" ]; then
+              echo "BLOCKED: $label (test file is missing in the private project)."
+              return 1
+            fi
+            if "$GODOT" --headless --path "$PROJECT_DIR/godot" --script "res://tests/$script" >"$LOG_FILE" 2>&1; then
+              echo "PASS: $label"
+            else
+              echo "FAIL: $label (details withheld because this workflow runs in a public repository)."
+              return 1
+            fi
+          }
+
+          run_import() {
+            if "$GODOT" --headless --editor --path "$PROJECT_DIR/godot" --quit >"$LOG_FILE" 2>&1; then
+              echo "PASS: Godot project import and configuration"
+            else
+              echo "FAIL: Godot project import and configuration (details withheld)."
+              return 1
+            fi
+          }
+
+          case "$SUITE" in
+            m09)
+              run_test "M09 world grid" "test_world_grid.gd"
+              run_test "M09 script loading" "test_m09_script_loading.gd"
+              run_test "M09 NPC schedules and routines" "test_npc_routines.gd"
+              run_test "M09 Daggerford layout and routes" "test_daggerford_locations.gd"
+              run_test "M09 inn cat hospitality" "test_inn_cat_blessing_service.gd"
+              ;;
+            m10)
+              run_import
+              run_test "M05 animal companion combat protection" "test_combat_engine.gd"
+              run_test "M10 genetics and consanguinity prevention" "test_animal_genetics_engine.gd"
+              run_test "M10 animal catalog and husbandry" "test_animal_engine.gd"
+              run_test "M02 network protocol" "test_network_protocol.gd"
+              run_test "M10 animal routines and navigation" "test_animal_routines.gd"
+              run_test "M10 residential world location resolver" "test_animal_world_location_resolver.gd"
+              run_test "M10 animal sprite actor" "test_animal_sprite_actor.gd"
+              run_test "M10 species visual actor" "test_animal_species_visual_actor.gd"
+              run_test "M10 animal visual world integration" "test_animal_visual_world.gd"
+              run_test "M10 mobile animal management screen" "test_animal_management_screen.gd"
+              run_test "M10 mobile animal management presenter" "test_animal_management_presenter.gd"
+              run_test "M02/M10 two-process ENet integration" "test_animal_multiplayer_session.gd"
+              run_test "M13 animal persistence adapter" "test_animal_persistence_adapter.gd"
+              run_test "M13 save service round-trip" "test_save_service.gd"
+              run_test "M10 server-authoritative animal intent" "test_animal_authority_service.gd"
+              ;;
+            regression)
+              run_import
+              for script in \
+                test_core_d20.gd test_network_protocol.gd test_world_grid.gd \
+                test_m03_town_scene.gd test_movement_rules.gd test_combat_engine.gd \
+                test_class_progression.gd test_skill_engine.gd test_inventory.gd \
+                test_m09_script_loading.gd test_npc_routines.gd test_daggerford_locations.gd \
+                test_animal_persistence_adapter.gd test_animal_genetics_engine.gd \
+                test_animal_engine.gd test_animal_species_visual_actor.gd \
+                test_animal_management_screen.gd test_animal_visual_world.gd \
+                test_animal_sprite_actor.gd test_animal_multiplayer_session.gd \
+                test_inn_cat_blessing_service.gd test_quest_engine.gd \
+                test_dialogue_engine.gd test_quest_live_event_bridge.gd
+              do
+                run_test "Regression: $script" "$script"
+              done
+              ;;
+            *)
+              echo "Invalid test suite."
+              exit 2
+              ;;
+          esac
+
+          echo "Selected Godot suite completed successfully."
