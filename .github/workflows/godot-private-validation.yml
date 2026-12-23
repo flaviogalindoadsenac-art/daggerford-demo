@@ -94,6 +94,7 @@ jobs:
             local label="$1"
             local server_log="$RUNNER_TEMP/godot-server.log"
             local client_log="$RUNNER_TEMP/godot-client.log"
+            set +e
             timeout 30s "$GODOT" --headless --path "$PROJECT_DIR/godot" --script res://tests/test_animal_multiplayer_session.gd -- --server >"$server_log" 2>&1 &
             local server_pid=$!
             sleep 1
@@ -101,6 +102,7 @@ jobs:
             local client_status=$?
             wait "$server_pid"
             local server_status=$?
+            set -e
             if [ "$client_status" -eq 0 ] && [ "$server_status" -eq 0 ]; then
               echo "PASS: $label"
             else
@@ -145,12 +147,13 @@ jobs:
                 test_animal_persistence_adapter.gd test_animal_genetics_engine.gd \
                 test_animal_engine.gd test_animal_species_visual_actor.gd \
                 test_animal_management_screen.gd test_animal_visual_world.gd \
-                test_animal_sprite_actor.gd test_animal_multiplayer_session.gd \
+                test_animal_sprite_actor.gd \
                 test_inn_cat_blessing_service.gd test_quest_engine.gd \
                 test_dialogue_engine.gd test_quest_live_event_bridge.gd
               do
                 run_test "Regression: $script" "$script"
               done
+              run_enet "Regression: two-process ENet integration"
               ;;
             *)
               echo "Invalid test suite."
