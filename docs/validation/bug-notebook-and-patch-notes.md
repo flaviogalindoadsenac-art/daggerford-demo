@@ -127,3 +127,16 @@ PR: #2 (em correção; publicação condicionada à verificação automatizada e
 - Job `static-validation`: **success**; checkout e etapa de validação concluídos.
 - O teste verificou manifesto paisagem, solicitação de bloqueio horizontal, aviso/ação na tela inicial, controles do retrato, nome vazio, doze classes, oito etapas, fundo pictórico, ativos e sintaxe JavaScript.
 - Esta evidência não representa teste visual em navegador ou aparelho Android.
+
+
+---
+
+### 2026-12-23 — Canal público de relatos e revisão da PR #3
+
+- Branch inspecionada: `feature/landscape-intro-character-refinement`; PR #3 permanece aberta, em rascunho e não mesclada. Não houve comentários nem revisões formais registrados na consulta.
+- Commit-base observado na revisão: `1948551cce68744accd453d5753d2832d17ad6e8`. A execução do workflow **Validate browser demo** para esse commit terminou com conclusão `success`: [run 50796119622](https://github.com/flaviogalindoadsenac-art/daggerford-demo/actions/runs/50796119622). Trata-se de validação estática, não de teste visual em navegador ou Android.
+- Adicionado `.github/ISSUE_TEMPLATE/bug_report.yml`: formulário público com área do problema, navegador/dispositivo opcional, passos, resultado esperado/observado e confirmação obrigatória de privacidade. O formulário alerta que issues são públicas e proíbe dados pessoais/sensíveis, credenciais, links privados, logs e anexos de diagnóstico.
+- README atualizado para apontar para a branch/PR atual e oferecer acesso direto ao formulário. O aviso informa que os relatos são públicos e que não se devem anexar diagnósticos ou informações privadas.
+- **Verificado na API do GitHub:** arquivo criado na branch da PR; README atualizado na mesma branch. Nenhuma alteração foi feita no repositório principal privado, nenhuma publicação/Pages foi alterada e a PR não foi mesclada.
+- **Pendente:** aguardar a CI após estes commits; testar o formulário na interface do GitHub; executar teste visual real do intro/criador em navegador e Android horizontal; integrar o vídeo cinematográfico somente quando o MP4 estiver disponível no repositório; produzir variantes pictóricas completas do protagonista sem substituir a composição aprovada.
+- **Limite de privacidade:** o canal é público por natureza do GitHub Issues. O formulário reduz a solicitação de dados e avisa sobre exposição, mas não é um canal confidencial nem um sistema privado de suporte.
