@@ -223,6 +223,23 @@ jobs:
           </body>
           </html>
           HTML
+          mkdir -p "$RUNNER_TEMP/site/3d-lab"
+          cat > "$RUNNER_TEMP/site/3d-lab/index.html" <<'HTML'
+          <!doctype html>
+          <html lang="pt-BR">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width,initial-scale=1">
+            <meta http-equiv="refresh" content="0;url=../daggerford/">
+            <title>Crônicas de Daggerford — nova demonstração</title>
+          </head>
+          <body style="background:#18231f;color:#f2e5c9;font:18px system-ui;padding:2rem">
+            O laboratório anterior foi substituído pela fatia urbana de Daggerford.
+            <a style="color:#e4c78f" href="../daggerford/">Abrir a nova demonstração</a>.
+          </body>
+          </html>
+          HTML
+
           echo "PASS: standalone urban slice built and tested. Only allowlisted files from the private branch are published."
           find "$RUNNER_TEMP/site/daggerford" -maxdepth 1 -type f -printf '%f %s bytes\n' | sort
 
