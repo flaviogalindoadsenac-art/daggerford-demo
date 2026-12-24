@@ -1,0 +1,151 @@
+name: Publish temporary 3D lab Web preview
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: daggerford-3d-lab-pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check read-only private repository credential
+        env:
+          PRIVATE_REPO_TOKEN: ${{ secrets.DAGGERFORD_PRIVATE_READ_TOKEN }}
+        shell: bash
+        run: |
+          if [ -z "$PRIVATE_REPO_TOKEN" ]; then
+            echo "Required repository secret DAGGERFORD_PRIVATE_READ_TOKEN is not configured."
+            exit 2
+          fi
+
+      - name: Checkout only the approved prototype branch
+        uses: actions/checkout@v4
+        with:
+          repository: flaviogalindoadsenac-art/cronicas-de-daggerford
+          ref: prototype/3d-exploration-lab
+          token: ${{ secrets.DAGGERFORD_PRIVATE_READ_TOKEN }}
+          path: private-source
+          persist-credentials: false
+
+      - name: Download Godot 4.4.1 and Web export templates
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://github.com/godotengine/godot/releases/download/4.4.1-stable/Godot_v4.4.1-stable_linux.x86_64.zip -o "$RUNNER_TEMP/godot.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          chmod +x "$RUNNER_TEMP/godot/Godot_v4.4.1-stable_linux.x86_64"
+          echo "GODOT_BIN=$RUNNER_TEMP/godot/Godot_v4.4.1-stable_linux.x86_64" >> "$GITHUB_ENV"
+
+          curl -fsSL https://github.com/godotengine/godot/releases/download/4.4.1-stable/Godot_v4.4.1-stable_export_templates.tpz -o "$RUNNER_TEMP/templates.tpz"
+          mkdir -p "$HOME/.local/share/godot/export_templates/4.4.1.stable"
+          unzip -q "$RUNNER_TEMP/templates.tpz" -d "$HOME/.local/share/godot/export_templates/4.4.1.stable"
+          test -f "$HOME/.local/share/godot/export_templates/4.4.1.stable/templates/web_release.zip"
+
+      - name: Assemble a minimal isolated project (no main-game source)
+        shell: bash
+        run: |
+          set -euo pipefail
+          SRC="$GITHUB_WORKSPACE/private-source/godot"
+          OUT="$RUNNER_TEMP/daggerford-web-project"
+          mkdir -p "$OUT/scenes/lab" "$OUT/scripts/lab"
+          cp "$SRC/scenes/lab/exploration_3d_lab.tscn" "$OUT/scenes/lab/"
+          cp "$SRC/scripts/lab/exploration_lab_player.gd" "$OUT/scripts/lab/"
+          cp "$SRC/scripts/lab/touch_move_joystick.gd" "$OUT/scripts/lab/"
+          cp "$SRC/scripts/lab/touch_camera_look.gd" "$OUT/scripts/lab/"
+
+          cat > "$OUT/project.godot" <<'EOF'
+          ; Isolated public preview: only the approved 3D lab scene and its three scripts.
+          config_version=5
+
+          [application]
+          config/name="Crônicas de Daggerford — Laboratório 3D"
+          run/main_scene="res://scenes/lab/exploration_3d_lab.tscn"
+
+          [display]
+          window/size/viewport_width=1280
+          window/size/viewport_height=720
+          window/size/window_width_override=1280
+          window/size/window_height_override=720
+          window/stretch/mode="canvas_items"
+          window/stretch/aspect="expand"
+          window/handheld/orientation=0
+
+          [rendering]
+          renderer/rendering_method="gl_compatibility"
+          renderer/rendering_method.mobile="gl_compatibility"
+          textures/default_filters/use_nearest_mipmap_filter=false
+          EOF
+
+          cat > "$OUT/export_presets.cfg" <<'EOF'
+          [preset.0]
+          name="Web"
+          platform="Web"
+          runnable=true
+          dedicated_server=false
+          custom_features=""
+          export_filter="all_resources"
+          include_filter=""
+          exclude_filter=""
+          export_path="build/index.html"
+          script_export_mode=2
+
+          [preset.0.options]
+          custom_template/debug=""
+          custom_template/release=""
+          variant/extensions_support=false
+          variant/thread_support=false
+          vram_texture_compression/for_desktop=true
+          vram_texture_compression/for_mobile=false
+          html/export_icon=true
+          html/custom_html_shell=""
+          html/head_include=""
+          html/canvas_resize_policy=2
+          html/focus_canvas_on_start=true
+          html/experimental_virtual_keyboard=false
+          progressive_web_app/enabled=false
+          EOF
+
+          echo "Minimal project files:"
+          find "$OUT" -type f -printf '%P\n' | sort
+          if find "$OUT" -type f | grep -E '(^|/)(autoload|main|src|addons)/|\.gd$' | grep -vE '^scripts/lab/(exploration_lab_player|touch_move_joystick|touch_camera_look)\.gd$'; then
+            echo "Unexpected source file found in minimal export project."
+            exit 1
+          fi
+
+      - name: Import and export isolated Web build
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/daggerford-web-project"
+          "$GODOT_BIN" --headless --editor --path "$OUT" --quit
+          mkdir -p "$OUT/build"
+          "$GODOT_BIN" --headless --path "$OUT" --export-release Web "$OUT/build/index.html"
+          test -s "$OUT/build/index.html"
+          test -n "$(find "$OUT/build" -maxdepth 1 -type f -name '*.wasm' -print -quit)"
+          test -n "$(find "$OUT/build" -maxdepth 1 -type f -name '*.pck' -print -quit)"
+          echo "PASS: isolated Web export generated."
+          find "$OUT/build" -maxdepth 1 -type f -printf '%f %s bytes\n' | sort
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload only the exported Web runtime
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/daggerford-web-project/build
+
+      - name: Deploy temporary 3D lab preview
+        id: deployment
+        uses: actions/deploy-pages@v4
