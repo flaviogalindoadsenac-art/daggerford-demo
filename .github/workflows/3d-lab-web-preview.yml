@@ -57,7 +57,7 @@ jobs:
           mkdir -p "$HOME/.local/share/godot/export_templates/4.4.1.stable"
           TEMPLATE_DIR="$HOME/.local/share/godot/export_templates/4.4.1.stable"
           unzip -q "$RUNNER_TEMP/templates.tpz" -d "$RUNNER_TEMP/godot-templates"
-          find "$RUNNER_TEMP/godot-templates" -type f -name "web_*.zip" -exec cp {} "$TEMPLATE_DIR/" \\\;
+          find "$RUNNER_TEMP/godot-templates" -type f -name "web_*.zip" -exec cp {} "$TEMPLATE_DIR/" \;
           test -f "$TEMPLATE_DIR/web_nothreads_debug.zip"
           test -f "$TEMPLATE_DIR/web_nothreads_release.zip"
 
