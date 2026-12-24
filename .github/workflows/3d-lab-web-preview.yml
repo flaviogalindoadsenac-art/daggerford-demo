@@ -142,6 +142,10 @@ jobs:
           test -s "$OUT/build/index.html"
           test -n "$(find "$OUT/build" -maxdepth 1 -type f -name '*.wasm' -print -quit)"
           test -n "$(find "$OUT/build" -maxdepth 1 -type f -name '*.pck' -print -quit)"
+          mkdir -p "$RUNNER_TEMP/site/3d-lab"
+          cp -a "$OUT/build/." "$RUNNER_TEMP/site/3d-lab/"
+          echo "PASS: isolated Web export generated under /3d-lab/. Existing public demo files are preserved."
+          find "$RUNNER_TEMP/site/3d-lab" -maxdepth 1 -type f -printf '%f %s bytes\\n' | sort
           echo "PASS: isolated Web export generated."
           find "$OUT/build" -maxdepth 1 -type f -printf '%f %s bytes\n' | sort
 
