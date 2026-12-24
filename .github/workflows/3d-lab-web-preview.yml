@@ -142,6 +142,15 @@ jobs:
           set -euo pipefail
           OUT="$RUNNER_TEMP/daggerford-web-project"
           "$GODOT_BIN" --headless --editor --path "$OUT" --quit
+          "$GODOT_BIN" --headless --path "$OUT" --quit-after 2 > "$RUNNER_TEMP/godot-runtime-check.log" 2>&1 || {
+            cat "$RUNNER_TEMP/godot-runtime-check.log"
+            exit 1
+          }
+          if grep -E 'ERROR:|SCRIPT ERROR:' "$RUNNER_TEMP/godot-runtime-check.log"; then
+            echo "Godot runtime validation reported an error; refusing to publish a broken preview."
+            exit 1
+          fi
+          echo "PASS: isolated 3D scene started in headless runtime without Godot errors."
           mkdir -p "$OUT/build"
           "$GODOT_BIN" --headless --path "$OUT" --export-release Web "$OUT/build/index.html"
           test -s "$OUT/build/index.html"
@@ -169,7 +178,7 @@ jobs:
             </style>
           </head>
           <body>
-            <iframe id="game" src="game.html?v=20261223-camera-fix-1" title="Laboratório 3D de Crônicas de Daggerford" allow="fullscreen; gamepad" allowfullscreen></iframe>
+            <iframe id="game" src="game.html?v=20261224-scene-resource-fix-2" title="Laboratório 3D de Crônicas de Daggerford" allow="fullscreen; gamepad" allowfullscreen></iframe>
             <button id="enter" type="button">Entrar em tela cheia</button>
             <div id="hint">Movimento: joystick esquerdo • Câmera: arraste o lado direito</div>
             <script>
