@@ -68,13 +68,14 @@ jobs:
           SRC="$GITHUB_WORKSPACE/private-source/godot"
           OUT="$RUNNER_TEMP/daggerford-web-project"
           SITE="$RUNNER_TEMP/site"
-          mkdir -p "$OUT/scenes/lab" "$OUT/scripts/lab" "$SITE"
+          mkdir -p "$OUT/scenes/lab" "$OUT/scripts/lab" "$OUT/tests" "$SITE"
           rsync -a --exclude='.git' --exclude='.github' "$GITHUB_WORKSPACE/public-site/" "$SITE/"
           cp "$SRC/scenes/lab/exploration_3d_lab.tscn" "$OUT/scenes/lab/"
           cp "$SRC/scripts/lab/exploration_lab_player.gd" "$OUT/scripts/lab/"
           cp "$SRC/scripts/lab/touch_move_joystick.gd" "$OUT/scripts/lab/"
           cp "$SRC/scripts/lab/touch_camera_look.gd" "$OUT/scripts/lab/"
           cp "$SRC/scripts/lab/exploration_lab_environment.gd" "$OUT/scripts/lab/"
+          cp "$SRC/tests/test_3d_exploration_lab.gd" "$OUT/tests/"
 
           cat > "$OUT/project.godot" <<'EOF'
           ; Isolated public preview: only the approved 3D lab scene and its four scripts.
@@ -143,6 +144,16 @@ jobs:
           set -euo pipefail
           OUT="$RUNNER_TEMP/daggerford-web-project"
           "$GODOT_BIN" --headless --editor --path "$OUT" --quit
+          "$GODOT_BIN" --headless --path "$OUT" --script res://tests/test_3d_exploration_lab.gd > "$RUNNER_TEMP/godot-lab-tests.log" 2>&1 || {
+            cat "$RUNNER_TEMP/godot-lab-tests.log"
+            exit 1
+          }
+          if grep -E 'ERROR:|SCRIPT ERROR:|Assertion failed' "$RUNNER_TEMP/godot-lab-tests.log"; then
+            cat "$RUNNER_TEMP/godot-lab-tests.log"
+            echo "3D lab structural/runtime tests reported an error; refusing to publish."
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/godot-lab-tests.log"
           "$GODOT_BIN" --headless --path "$OUT" --quit-after 2 > "$RUNNER_TEMP/godot-runtime-check.log" 2>&1 || {
             cat "$RUNNER_TEMP/godot-runtime-check.log"
             exit 1
@@ -179,7 +190,7 @@ jobs:
             </style>
           </head>
           <body>
-            <iframe id="game" src="game.html?v=20261224-medieval-environment-pass-1" title="Laboratório 3D de Crônicas de Daggerford" allow="fullscreen; gamepad" allowfullscreen></iframe>
+            <iframe id="game" src="game.html?v=20261223-cottage-roof-closure-2" title="Laboratório 3D de Crônicas de Daggerford" allow="fullscreen; gamepad" allowfullscreen></iframe>
             <button id="enter" type="button">Entrar em tela cheia</button>
             <div id="hint">Movimento: joystick esquerdo • Câmera: arraste o lado direito</div>
             <script>
