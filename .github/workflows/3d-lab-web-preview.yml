@@ -149,6 +149,43 @@ jobs:
           test -n "$(find "$OUT/build" -maxdepth 1 -type f -name '*.pck' -print -quit)"
           mkdir -p "$RUNNER_TEMP/site/3d-lab"
           cp -a "$OUT/build/." "$RUNNER_TEMP/site/3d-lab/"
+          mv "$RUNNER_TEMP/site/3d-lab/index.html" "$RUNNER_TEMP/site/3d-lab/game.html"
+          cat > "$RUNNER_TEMP/site/3d-lab/index.html" <<'HTML'
+          <!doctype html>
+          <html lang="pt-BR">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+            <meta name="theme-color" content="#101820">
+            <title>Crônicas de Daggerford — Laboratório 3D</title>
+            <style>
+              *{box-sizing:border-box}
+              html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101820;color:#fff;font-family:system-ui,sans-serif}
+              #game{position:fixed;inset:0;width:100%;height:100%;border:0;background:#101820}
+              #enter{position:fixed;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid #e7d7ad;border-radius:999px;padding:15px 22px;background:#283a36;color:#fff;font-weight:700;font-size:16px;box-shadow:0 8px 32px #0008}
+              #hint{position:fixed;z-index:4;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);padding:8px 12px;border-radius:10px;background:#101820c9;color:#f4ead1;font-size:12px;text-align:center;pointer-events:none;white-space:nowrap}
+              :fullscreen #hint{bottom:12px}
+              @media(orientation:portrait){#hint:after{content:" • gire o celular para paisagem"}}
+            </style>
+          </head>
+          <body>
+            <iframe id="game" src="game.html" title="Laboratório 3D de Crônicas de Daggerford" allow="fullscreen; gamepad" allowfullscreen></iframe>
+            <button id="enter" type="button">Entrar em tela cheia</button>
+            <div id="hint">Movimento: joystick esquerdo • Câmera: arraste o lado direito</div>
+            <script>
+              const button=document.getElementById('enter');
+              button.addEventListener('click',async()=>{
+                try{
+                  await document.documentElement.requestFullscreen();
+                  if(screen.orientation&&screen.orientation.lock){try{await screen.orientation.lock('landscape')}catch(e){}}
+                  button.hidden=true;
+                }catch(e){button.textContent='Use o menu do navegador para tela cheia';}
+              });
+              document.addEventListener('fullscreenchange',()=>{button.hidden=!!document.fullscreenElement});
+            </script>
+          </body>
+          </html>
+          HTML
           echo "PASS: isolated Web export generated under /3d-lab/. Existing public demo files are preserved."
           find "$RUNNER_TEMP/site/3d-lab" -maxdepth 1 -type f -printf '%f %s bytes\\n' | sort
 
