@@ -55,8 +55,11 @@ jobs:
 
           curl -fsSL https://github.com/godotengine/godot/releases/download/4.4.1-stable/Godot_v4.4.1-stable_export_templates.tpz -o "$RUNNER_TEMP/templates.tpz"
           mkdir -p "$HOME/.local/share/godot/export_templates/4.4.1.stable"
-          unzip -q "$RUNNER_TEMP/templates.tpz" -d "$HOME/.local/share/godot/export_templates/4.4.1.stable"
-          test -f "$HOME/.local/share/godot/export_templates/4.4.1.stable/templates/web_release.zip"
+          TEMPLATE_DIR="$HOME/.local/share/godot/export_templates/4.4.1.stable"
+          unzip -q "$RUNNER_TEMP/templates.tpz" -d "$RUNNER_TEMP/godot-templates"
+          find "$RUNNER_TEMP/godot-templates" -type f -name "web_*.zip" -exec cp {} "$TEMPLATE_DIR/" \\\;
+          test -f "$TEMPLATE_DIR/web_nothreads_debug.zip"
+          test -f "$TEMPLATE_DIR/web_nothreads_release.zip"
 
       - name: Assemble a minimal isolated project (no main-game source)
         shell: bash
