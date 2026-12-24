@@ -169,7 +169,7 @@ jobs:
             </style>
           </head>
           <body>
-            <iframe id="game" src="game.html" title="Laboratório 3D de Crônicas de Daggerford" allow="fullscreen; gamepad" allowfullscreen></iframe>
+            <iframe id="game" src="game.html?v=20261223-camera-fix-1" title="Laboratório 3D de Crônicas de Daggerford" allow="fullscreen; gamepad" allowfullscreen></iframe>
             <button id="enter" type="button">Entrar em tela cheia</button>
             <div id="hint">Movimento: joystick esquerdo • Câmera: arraste o lado direito</div>
             <script>
