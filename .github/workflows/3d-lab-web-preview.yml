@@ -131,7 +131,7 @@ jobs:
 
           echo "Minimal project files:"
           find "$OUT" -type f -printf '%P\n' | sort
-          unexpected="$(find "$OUT" -type f -printf '%P\n' | grep -vE '^(project\.godot|export_presets\.cfg|scenes/lab/exploration_3d_lab\.tscn|scripts/lab/(exploration_lab_player|touch_move_joystick|touch_camera_look|exploration_lab_environment)\.gd|tests/test_3d_exploration_lab\.gd)
+          unexpected="$(find "$OUT" -type f -printf '%P\n' | grep -vE '^(project\.godot|export_presets\.cfg|scenes/lab/exploration_3d_lab\.tscn|scripts/lab/(exploration_lab_player|touch_move_joystick|touch_camera_look|exploration_lab_environment)\.gd|tests/test_3d_exploration_lab\.gd)$' || true)"
           if [ -n "$unexpected" ]; then
             echo "Unexpected file found in minimal export project."
             printf '%s\n' "$unexpected"
