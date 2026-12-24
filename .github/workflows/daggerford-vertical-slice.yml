@@ -168,10 +168,10 @@ jobs:
           fi
 
           echo "::group::Daggerford vertical-slice tests"
-          timeout --signal=TERM --kill-after=15s 600s "$GODOT_BIN" --headless --path "$OUT" --script res://tests/test_daggerford_vertical_slice.gd > "$RUNNER_TEMP/tests.log" 2>&1 || {
+          timeout --signal=TERM --kill-after=10s 120s "$GODOT_BIN" --headless --path "$OUT" --script res://tests/test_daggerford_vertical_slice.gd > "$RUNNER_TEMP/tests.log" 2>&1 || {
             code=$?
             cat "$RUNNER_TEMP/tests.log"
-            echo "Daggerford tests failed or exceeded 10 minutes (exit $code)."
+            echo "Daggerford tests failed or exceeded 2 minutes (exit $code)."
             exit "$code"
           }
           cat "$RUNNER_TEMP/tests.log"
