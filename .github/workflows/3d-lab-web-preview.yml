@@ -126,8 +126,10 @@ jobs:
 
           echo "Minimal project files:"
           find "$OUT" -type f -printf '%P\n' | sort
-          if find "$OUT" -type f | grep -E '(^|/)(autoload|main|src|addons)/|\.gd$' | grep -vE '^scripts/lab/(exploration_lab_player|touch_move_joystick|touch_camera_look)\.gd$'; then
-            echo "Unexpected source file found in minimal export project."
+          unexpected="$(find "$OUT" -type f -printf '%P\n' | grep -vE '^(project\.godot|export_presets\.cfg|scenes/lab/exploration_3d_lab\.tscn|scripts/lab/(exploration_lab_player|touch_move_joystick|touch_camera_look)\.gd)$' || true)"
+          if [ -n "$unexpected" ]; then
+            echo "Unexpected file found in minimal export project."
+            printf '%s\n' "$unexpected"
             exit 1
           fi
 
