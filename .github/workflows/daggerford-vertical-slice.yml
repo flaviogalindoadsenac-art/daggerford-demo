@@ -133,7 +133,7 @@ jobs:
 
           echo "Allowlisted private-source files:"
           find "$OUT" -type f -printf '%P\n' | sort
-          expected=8
+          expected=10
           actual="$(find "$OUT" -type f | wc -l)"
           test "$actual" -eq "$expected"
           unexpected="$(find "$OUT" -type f -printf '%P\n' | grep -vE '^(project\.godot|export_presets\.cfg|scenes/lab/daggerford_vertical_slice\.tscn|scripts/lab/(daggerford_vertical_slice|touch_move_joystick|touch_camera_look)\.gd|scripts/npc/(daggerford_location_catalog|daggerford_town_builder)\.gd|scripts/world/world_grid\.gd|tests/test_daggerford_vertical_slice\.gd)$' || true)"
