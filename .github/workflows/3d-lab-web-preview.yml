@@ -74,9 +74,10 @@ jobs:
           cp "$SRC/scripts/lab/exploration_lab_player.gd" "$OUT/scripts/lab/"
           cp "$SRC/scripts/lab/touch_move_joystick.gd" "$OUT/scripts/lab/"
           cp "$SRC/scripts/lab/touch_camera_look.gd" "$OUT/scripts/lab/"
+          cp "$SRC/scripts/lab/exploration_lab_environment.gd" "$OUT/scripts/lab/"
 
           cat > "$OUT/project.godot" <<'EOF'
-          ; Isolated public preview: only the approved 3D lab scene and its three scripts.
+          ; Isolated public preview: only the approved 3D lab scene and its four scripts.
           config_version=5
 
           [application]
@@ -129,7 +130,7 @@ jobs:
 
           echo "Minimal project files:"
           find "$OUT" -type f -printf '%P\n' | sort
-          unexpected="$(find "$OUT" -type f -printf '%P\n' | grep -vE '^(project\.godot|export_presets\.cfg|scenes/lab/exploration_3d_lab\.tscn|scripts/lab/(exploration_lab_player|touch_move_joystick|touch_camera_look)\.gd)$' || true)"
+          unexpected="$(find "$OUT" -type f -printf '%P\n' | grep -vE '^(project\.godot|export_presets\.cfg|scenes/lab/exploration_3d_lab\.tscn|scripts/lab/(exploration_lab_player|touch_move_joystick|touch_camera_look|exploration_lab_environment)\.gd)$' || true)"
           if [ -n "$unexpected" ]; then
             echo "Unexpected file found in minimal export project."
             printf '%s\n' "$unexpected"
@@ -178,7 +179,7 @@ jobs:
             </style>
           </head>
           <body>
-            <iframe id="game" src="game.html?v=20261224-mobile-layout-camera-1" title="Laboratório 3D de Crônicas de Daggerford" allow="fullscreen; gamepad" allowfullscreen></iframe>
+            <iframe id="game" src="game.html?v=20261224-medieval-environment-pass-1" title="Laboratório 3D de Crônicas de Daggerford" allow="fullscreen; gamepad" allowfullscreen></iframe>
             <button id="enter" type="button">Entrar em tela cheia</button>
             <div id="hint">Movimento: joystick esquerdo • Câmera: arraste o lado direito</div>
             <script>
@@ -195,7 +196,7 @@ jobs:
           </body>
           </html>
           HTML
-          echo "PASS: isolated Web export generated under /3d-lab/. Existing public demo files are preserved."
+          echo "PASS: isolated Web export with procedural medieval environment dressing generated under /3d-lab/. Existing public demo files are preserved."
           find "$RUNNER_TEMP/site/3d-lab" -maxdepth 1 -type f -printf '%f %s bytes\\n' | sort
 
       - name: Configure GitHub Pages
