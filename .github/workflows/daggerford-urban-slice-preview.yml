@@ -1,0 +1,241 @@
+name: Publish temporary Daggerford urban 3D slice preview
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/daggerford-urban-slice-preview.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: daggerford-urban-slice-pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout existing public demo site
+        uses: actions/checkout@v4
+        with:
+          path: public-site
+
+      - name: Check read-only private repository credential
+        env:
+          PRIVATE_REPO_TOKEN: ${{ secrets.DAGGERFORD_PRIVATE_READ_TOKEN }}
+        shell: bash
+        run: |
+          if [ -z "$PRIVATE_REPO_TOKEN" ]; then
+            echo "Required repository secret DAGGERFORD_PRIVATE_READ_TOKEN is not configured."
+            exit 2
+          fi
+
+      - name: Checkout only the approved private prototype branch
+        uses: actions/checkout@v4
+        with:
+          repository: flaviogalindoadsenac-art/cronicas-de-daggerford
+          ref: prototype/daggerford-vertical-slice
+          token: ${{ secrets.DAGGERFORD_PRIVATE_READ_TOKEN }}
+          path: private-source
+          persist-credentials: false
+
+      - name: Download Godot 4.4.1 and Web export templates
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://github.com/godotengine/godot/releases/download/4.4.1-stable/Godot_v4.4.1-stable_linux.x86_64.zip -o "$RUNNER_TEMP/godot.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          chmod +x "$RUNNER_TEMP/godot/Godot_v4.4.1-stable_linux.x86_64"
+          echo "GODOT_BIN=$RUNNER_TEMP/godot/Godot_v4.4.1-stable_linux.x86_64" >> "$GITHUB_ENV"
+
+          curl -fsSL https://github.com/godotengine/godot/releases/download/4.4.1-stable/Godot_v4.4.1-stable_export_templates.tpz -o "$RUNNER_TEMP/templates.tpz"
+          mkdir -p "$HOME/.local/share/godot/export_templates/4.4.1.stable"
+          TEMPLATE_DIR="$HOME/.local/share/godot/export_templates/4.4.1.stable"
+          unzip -q "$RUNNER_TEMP/templates.tpz" -d "$RUNNER_TEMP/godot-templates"
+          find "$RUNNER_TEMP/godot-templates" -type f -name "web_*.zip" -exec cp {} "$TEMPLATE_DIR/" \;
+          test -f "$TEMPLATE_DIR/web_nothreads_debug.zip"
+          test -f "$TEMPLATE_DIR/web_nothreads_release.zip"
+
+      - name: Assemble strict allowlist project (no main-game source)
+        shell: bash
+        run: |
+          set -euo pipefail
+          SRC="$GITHUB_WORKSPACE/private-source/godot"
+          OUT="$RUNNER_TEMP/daggerford-urban-project"
+          SITE="$RUNNER_TEMP/site"
+          mkdir -p "$OUT/scenes/lab" "$OUT/scripts/lab" "$OUT/scripts/npc" "$OUT/scripts/world" "$OUT/tests" "$SITE"
+          rsync -a --exclude='.git' --exclude='.github' "$GITHUB_WORKSPACE/public-site/" "$SITE/"
+
+          cp "$SRC/scenes/lab/daggerford_vertical_slice.tscn" "$OUT/scenes/lab/"
+          cp "$SRC/scripts/lab/daggerford_vertical_slice.gd" "$OUT/scripts/lab/"
+          cp "$SRC/scripts/lab/touch_move_joystick.gd" "$OUT/scripts/lab/"
+          cp "$SRC/scripts/lab/touch_camera_look.gd" "$OUT/scripts/lab/"
+          cp "$SRC/scripts/npc/daggerford_location_catalog.gd" "$OUT/scripts/npc/"
+          cp "$SRC/scripts/npc/daggerford_town_builder.gd" "$OUT/scripts/npc/"
+          cp "$SRC/scripts/world/world_grid.gd" "$OUT/scripts/world/"
+          cp "$SRC/tests/test_daggerford_vertical_slice.gd" "$OUT/tests/"
+
+          cat > "$OUT/project.godot" <<'EOF'
+          ; Temporary isolated preview. Only the approved Daggerford urban slice is included.
+          config_version=5
+
+          [application]
+          config/name="Crônicas de Daggerford — Praça da Ameixeira"
+          run/main_scene="res://scenes/lab/daggerford_vertical_slice.tscn"
+
+          [display]
+          window/size/viewport_width=1280
+          window/size/viewport_height=720
+          window/size/window_width_override=1280
+          window/size/window_height_override=720
+          window/stretch/mode="canvas_items"
+          window/stretch/aspect="expand"
+          window/handheld/orientation=0
+
+          [rendering]
+          renderer/rendering_method="gl_compatibility"
+          renderer/rendering_method.mobile="gl_compatibility"
+          textures/default_filters/use_nearest_mipmap_filter=false
+          EOF
+
+          cat > "$OUT/export_presets.cfg" <<'EOF'
+          [preset.0]
+          name="Web"
+          platform="Web"
+          runnable=true
+          dedicated_server=false
+          custom_features=""
+          export_filter="all_resources"
+          include_filter=""
+          exclude_filter=""
+          export_path="build/index.html"
+          script_export_mode=2
+
+          [preset.0.options]
+          custom_template/debug=""
+          custom_template/release=""
+          variant/extensions_support=false
+          variant/thread_support=false
+          vram_texture_compression/for_desktop=true
+          vram_texture_compression/for_mobile=false
+          html/export_icon=true
+          html/custom_html_shell=""
+          html/head_include=""
+          html/canvas_resize_policy=2
+          html/focus_canvas_on_start=true
+          html/experimental_virtual_keyboard=false
+          progressive_web_app/enabled=false
+          EOF
+
+          expected='export_presets.cfg
+          project.godot
+          scenes/lab/daggerford_vertical_slice.tscn
+          scripts/lab/daggerford_vertical_slice.gd
+          scripts/lab/touch_camera_look.gd
+          scripts/lab/touch_move_joystick.gd
+          scripts/npc/daggerford_location_catalog.gd
+          scripts/npc/daggerford_town_builder.gd
+          scripts/world/world_grid.gd
+          tests/test_daggerford_vertical_slice.gd'
+          actual="$(cd "$OUT" && find . -type f -printf '%P\n' | sort)"
+          diff -u <(printf '%s\n' "$expected" | sort) <(printf '%s\n' "$actual")
+          echo "PASS: strict allowlist contains only the urban slice, required M03 data and test."
+
+      - name: Import, run structural tests and start the isolated scene
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/daggerford-urban-project"
+          "$GODOT_BIN" --headless --editor --path "$OUT" --quit
+          "$GODOT_BIN" --headless --path "$OUT" --script res://tests/test_daggerford_vertical_slice.gd > "$RUNNER_TEMP/daggerford-slice-tests.log" 2>&1 || {
+            cat "$RUNNER_TEMP/daggerford-slice-tests.log"
+            exit 1
+          }
+          if grep -E 'ERROR:|SCRIPT ERROR:|Assertion failed' "$RUNNER_TEMP/daggerford-slice-tests.log"; then
+            cat "$RUNNER_TEMP/daggerford-slice-tests.log"
+            echo "Urban slice tests reported an error; refusing to publish."
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/daggerford-slice-tests.log"
+          "$GODOT_BIN" --headless --path "$OUT" --quit-after 3 > "$RUNNER_TEMP/daggerford-slice-runtime.log" 2>&1 || {
+            cat "$RUNNER_TEMP/daggerford-slice-runtime.log"
+            exit 1
+          }
+          if grep -E 'ERROR:|SCRIPT ERROR:' "$RUNNER_TEMP/daggerford-slice-runtime.log"; then
+            cat "$RUNNER_TEMP/daggerford-slice-runtime.log"
+            echo "Urban slice runtime reported an error; refusing to publish."
+            exit 1
+          fi
+          echo "PASS: isolated Daggerford scene starts without Godot errors."
+
+      - name: Export temporary Web preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/daggerford-urban-project"
+          SITE="$RUNNER_TEMP/site"
+          mkdir -p "$OUT/build"
+          "$GODOT_BIN" --headless --path "$OUT" --export-release Web "$OUT/build/index.html"
+          test -s "$OUT/build/index.html"
+          test -n "$(find "$OUT/build" -maxdepth 1 -type f -name '*.wasm' -print -quit)"
+          test -n "$(find "$OUT/build" -maxdepth 1 -type f -name '*.pck' -print -quit)"
+          mkdir -p "$SITE/daggerford-slice"
+          cp -a "$OUT/build/." "$SITE/daggerford-slice/"
+          mv "$SITE/daggerford-slice/index.html" "$SITE/daggerford-slice/game.html"
+          cat > "$SITE/daggerford-slice/index.html" <<'HTML'
+          <!doctype html>
+          <html lang="pt-BR">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+            <meta name="theme-color" content="#18231f">
+            <title>Crônicas de Daggerford — Praça da Ameixeira</title>
+            <style>
+              *{box-sizing:border-box}
+              html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#18231f;color:#fff;font-family:system-ui,sans-serif}
+              #game{position:fixed;inset:0;width:100%;height:100%;border:0;background:#18231f}
+              #enter{position:fixed;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid #d8bf8d;border-radius:999px;padding:16px 24px;background:#34473a;color:#fff;font-weight:750;font-size:16px;box-shadow:0 8px 34px #0009}
+              #hint{position:fixed;z-index:4;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);padding:8px 12px;border-radius:10px;background:#101820c9;color:#f4ead1;font-size:12px;text-align:center;pointer-events:none;white-space:nowrap}
+              @media(orientation:portrait){#hint:after{content:" • gire o celular para paisagem"}}
+            </style>
+          </head>
+          <body>
+            <iframe id="game" src="game.html?v=20261224-ameixeira-01" title="Exploração 3D de Daggerford" allow="fullscreen; gamepad" allowfullscreen></iframe>
+            <button id="enter" type="button">Entrar em tela cheia</button>
+            <div id="hint">Escolha Humano, Cão ou Gato no topo • joystick à esquerda • câmera à direita</div>
+            <script>
+              const button=document.getElementById('enter');
+              button.addEventListener('click',async()=>{
+                try{
+                  await document.documentElement.requestFullscreen();
+                  if(screen.orientation&&screen.orientation.lock){try{await screen.orientation.lock('landscape')}catch(e){}}
+                  button.hidden=true;
+                }catch(e){button.textContent='Use o menu do navegador para tela cheia';}
+              });
+              document.addEventListener('fullscreenchange',()=>{button.hidden=!!document.fullscreenElement});
+            </script>
+          </body>
+          </html>
+          HTML
+          echo "PASS: temporary Daggerford urban preview assembled under /daggerford-slice/."
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload only the exported runtime
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+
+      - name: Deploy temporary Daggerford urban preview
+        id: deployment
+        uses: actions/deploy-pages@v4
