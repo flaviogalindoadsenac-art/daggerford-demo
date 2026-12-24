@@ -1,3 +1,4 @@
+# Isolated public runner: private source is checked out only in the ephemeral job.
 name: Publish temporary Daggerford urban 3D slice preview
 
 on:
